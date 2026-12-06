@@ -396,13 +396,61 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: border-color 0.18s ease, background 0.18s ease;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
 
     .faq-trigger-btn:hover {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent-dark);
+    }
+
+    /* Link Tiles below FAQ trigger */
+    .link-tiles {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 6px 18px rgba(29, 27, 24, 0.04);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .link-tile:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .link-tile-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .link-tile-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .link-tile-arrow {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     /* Fullscreen FAQ Modal */
@@ -690,6 +738,34 @@
             <span>Часті запитання</span>
             <span>→</span>
           </button>
+
+          <div class="link-tiles sans">
+            <a
+              href="https://t.me/dessoftframes"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-tile"
+            >
+              <div>
+                <div class="link-tile-title">Приклади моїх робіт</div>
+                <div class="link-tile-sub">https://t.me/dessoftframes</div>
+              </div>
+              <span class="link-tile-arrow">→</span>
+            </a>
+
+            <a
+              href="https://t.me/anastaslyk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-tile"
+            >
+              <div>
+                <div class="link-tile-title">Зв'язатися зі мною</div>
+                <div class="link-tile-sub">ТГ: https://t.me/anastaslyk</div>
+              </div>
+              <span class="link-tile-arrow">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
