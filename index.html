@@ -517,27 +517,74 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .faq-card {
       background: var(--soft-tint);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
+      overflow: hidden;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
-    .faq-q {
+    .faq-card.open {
+      border-color: #d4b6a6;
+      background: #fffdfb;
+    }
+
+    .faq-q-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-family: inherit;
       font-size: 16px;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .faq-q-btn:hover {
+      color: var(--accent-dark);
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.22s ease, color 0.18s ease;
+    }
+
+    .faq-card.open .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .faq-a-wrap {
+      display: none;
+      padding: 0 18px 16px;
+      border-top: 1px solid #eee9e0;
+    }
+
+    .faq-card.open .faq-a-wrap {
+      display: block;
     }
 
     .faq-a {
+      padding-top: 12px;
       font-size: 14px;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     @media (max-width: 860px) {
@@ -780,38 +827,142 @@
       </div>
 
       <div class="faq-list">
-        <div class="faq-card">
-          <div class="faq-q">Як відбувається співпраця?</div>
-          <div class="faq-a">
-            Починаємо з аналізу проєкту, поточної подачі та задач. Далі визначаємо пріоритетні напрямки й майданчики, збираємо логіку дій і переходимо до реалізації — у форматі розбору, окремих послуг, ведення або пробного тижня.
+        <div class="faq-card open">
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="true">
+            <span>Як відбувається співпраця?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Починаємо з аналізу проєкту, поточної подачі та задач. Далі визначаємо пріоритетні напрямки й майданчики, збираємо логіку дій і переходимо до реалізації у форматі розбору, окремих послуг, ведення або пробного тижня.</p>
+            </div>
           </div>
         </div>
 
         <div class="faq-card">
-          <div class="faq-q">Що саме я використовую для пошуку клієнтів і просування?</div>
-          <div class="faq-a">
-            Збираю ліди за сформованим мною ICP (портретом клієнта) через спеціальні платформи, прописую тексти й скриптові повідомлення та відписую релевантним лідам. Працюю з майданчиками на кшталт LinkedIn та Threads — важливу роль тут відіграють регулярний постинг і цілеспрямований коментинг, щоб залучати увагу та теплі контакти.
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Які є варіанти співпраці?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Є два основні формати роботи. Перший це детальний розбір вашої ніші та сторінки, де я готую для вас усі матеріали й стратегію, а далі ви впроваджуєте все самі з моїм супроводом. Другий варіант це повноцінне комплексне ведення, де я супроводжую проєкт на всіх етапах.</p>
+            </div>
           </div>
         </div>
 
         <div class="faq-card">
-          <div class="faq-q">Що входить у початковий розбір?</div>
-          <div class="faq-a">
-            У початковому розборі я розбираю вашу ситуацію, підсвічую ключові точки росту та збираю для вас зрозумілі кроки, які потрібно робити далі, щоб рухатися системно без хаосу.
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Що саме входить у роботу та які задачі ви закриваєте?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>У моїй системі ми за потреби закриваємо весь цикл: аналіз конкурентів, стратегію, візуал і постинг, рубрики з тегами, портрет цільової аудиторії та майданчики для її пошуку, а також готові скрипти для переписок і залучення клієнтів. Якщо йдемо в комплексне ведення, я додатково роблю коментинг на потрібних майданчиках для притоку живої аудиторії, ну і за бажанням детально розказую, як вести це самостійно.</p>
+            </div>
           </div>
         </div>
 
         <div class="faq-card">
-          <div class="faq-q">Що отримує клієнт у результаті роботи та пробного тижня?</div>
-          <div class="faq-a">
-            Ви отримуєте структуровані розбори, мою підтримку, виконані цільові дії, скрипти для спілкування на різних майданчиках та упаковку необхідних соцмереж під роботу (без дизайну). Протягом тижня я сама шукаю клієнтів і показую вам, як і де це робити. Усе зручно пакується у Notion або окремим сайтом — як вам комфортніше, а після завершення я залишаюся на зв'язку.
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>З якими нішами у вас уже є досвід?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>У мене є практичний досвід у розробці SMM стратегій для психології, фізичної реабілітації та фізіотренінгу, а також івент сфери. У повноцінному комплексному веденні я працювала з івент індустрією, IT напрямком, фешн блогером, студіями масажу та б'юті послугами (зокрема ламінуванням).</p>
+              <p>Водночас я регулярно заходжу в нові ніші, бо маю відпрацьовану систему роботи і завжди покроково пояснюю клієнту, як усе влаштовано і чому ми робимо саме так.</p>
+            </div>
           </div>
         </div>
 
         <div class="faq-card">
-          <div class="faq-q">Як можна гнучко зібрати формат під себе?</div>
-          <div class="faq-a">
-            Можна обрати лише потрібні позиції в калькуляторі: наприклад, взяти аудит і стратегію, підключити LinkedIn або Threads, замовити візуал (з яким початковий розбір іде в подарунок) або почати з пробного тижня.
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Що саме я використовую для пошуку клієнтів і просування?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Збираю ліди за сформованим мною ICP (портретом клієнта) через спеціальні платформи, прописую тексти й скриптові повідомлення та відписую релевантним лідам. Працюю з майданчиками на кшталт LinkedIn та Threads, де важливу роль відіграють регулярний постинг і цілеспрямований коментинг, щоб залучати увагу та теплі контакти.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Як шукати клієнтів та що треба робити?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Насправді одними постами й тегами тут далеко не заїдеш. Спочатку варто чітко продумати позиціонування та зрозумілу пропозицію, під які саме задачі бізнесу чи брендів потрібні ваші послуги або продукт.</p>
+              <p>Далі добре працює активний коментинг у профільних гілках і самостійний пошук релевантних клієнтів за ключовими словами й тегами, коли ви самі бачите запит і заходите в діалог. Плюс не варто обмежуватися лише Threads, бо дуже круто підключати й інші майданчики на кшталт LinkedIn, а ще колаборації зі спеціалістами та власниками брендів із суміжних ніш.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Де шукати свою аудиторію та покупців?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Зараз дуже потужний двигун це нетворкінг, пошук партнерів і колаборації через соцмережі, наприклад спільні проєкти, зйомки чи обмін аудиторією зі спеціалістами або локальними брендами.</p>
+              <p>У Threads гілки часто не залітають просто тому, що не вистачає регулярності й активного коментингу, бо люди недооцінюють заходи в чужі обговорення, хоча саме звідти йдуть перші замовлення і знайомства. Ну і як додатковий канал варто тестувати LinkedIn, адаптуючи подачу під B2B, партнерства або корпоративні запити.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Як розкачати охоплення в Threads?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Пишіть короткими живими думками або міні-історіями на 3–6 рядків замість «підручникових» простирадл, адже людям легше зупинитися на думці, яку можна зачепити з першого погляду.</p>
+              <p>Робіть зв'язки з іншими темами та тредами через репліки, цитати або продовження чужої думки. У Threads дуже добре заходять короткі спостереження про хаос у профілях, слабкі оффери чи робочу рутину.</p>
+              <p>Відповідайте на коментарі швидко й по суті, задаючи уточнювальне питання або підкидаючи ще один приклад: чим жвавіше йде гілка, тим довше пост живе в рекомендаціях. Також чергуйте формати: спостереження з практики, короткий розбір помилки, легкий пост про процеси та прямі оффери на роботу чи розбір.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>З чого розпочати самостійно?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Публікуйте 1–2 пости на день у різний час, щоб намацати, коли ваша аудиторія найбільш активна.</p>
+              <p>Щодня залишайте 10–15 змістовних відповідей у чужих тредах у своїх нішах або суміжних темах бізнесу та експертів.</p>
+              <p>Закріпіть у профілі зрозумілий пост із тим, що саме ви робите, який спектр задач закриваєте і як легко почати з вами роботу на комфортних чи тестових умовах.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Як ви оцінюєте успішність роботи?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Успішність роботи оцінюю за цифрами і динамікою: по контенту й візуалу аналізую охоплення та коментарі по різних рубриках, а в лідогенерації дивлюся на рівень відповідей від потенційних клієнтів і відсоток закритих угод.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-q-btn" onclick="toggleFaqItem(this)" aria-expanded="false">
+            <span>Як можна гнучко зібрати формат під себе?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>Можна обрати лише потрібні позиції в калькуляторі: наприклад, взяти аудит і стратегію, підключити LinkedIn або Threads, замовити візуал (з яким початковий розбір іде в подарунок) або почати з пробного тижня.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -967,6 +1118,12 @@
       if (e.target.id === 'faqBackdrop') {
         closeFaq();
       }
+    }
+
+    function toggleFaqItem(btn) {
+      const card = btn.closest('.faq-card');
+      const isOpen = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
     document.addEventListener('keydown', (e) => {
