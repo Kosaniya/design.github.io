@@ -38,6 +38,16 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
+    .page-content {
+      transition: filter 0.25s ease;
+    }
+
+    .page-content.blurred {
+      filter: blur(8px);
+      pointer-events: none;
+      user-select: none;
+    }
+
     .wrap {
       max-width: 1060px;
       margin: 0 auto;
@@ -80,6 +90,14 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 20px;
     }
 
     .box {
@@ -168,7 +186,7 @@
     .item-desc {
       font-size: 12.5px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .item-price {
@@ -237,8 +255,6 @@
 
     /* Right Column: Ваш розрахунок */
     .summary-box {
-      position: sticky;
-      top: 20px;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -365,303 +381,371 @@
       background: var(--accent-dark);
     }
 
-    /* Scratch Overlay */
-    .scratch-overlay {
+    /* FAQ Button under Calculator */
+    .faq-trigger-btn {
+      width: 100%;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(29, 27, 24, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .faq-trigger-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Fullscreen FAQ Modal */
+    .faq-backdrop {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(29, 27, 24, 0.72);
+      background: rgba(29, 27, 24, 0.42);
       backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+
+    .faq-backdrop.open {
+      display: flex;
+    }
+
+    .faq-modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(29, 27, 24, 0.25);
+    }
+
+    .faq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .faq-close {
+      border: 1px solid var(--border);
+      background: var(--soft-tint);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .faq-list {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      gap: 14px;
     }
 
-    .scratch-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    .faq-card {
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
     }
 
-    .scratch-top-text {
-      color: #fff;
-      font-size: 18px;
+    .faq-q {
+      font-size: 16px;
       font-weight: 700;
-      margin-bottom: 12px;
-      text-align: center;
+      color: var(--text-main);
+      margin-bottom: 8px;
     }
 
-    .scratch-frame {
-      position: relative;
-      width: 100%;
-      max-width: 450px;
-      height: 235px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.5);
-      background: linear-gradient(135deg, #fbf7f2 0%, #f1ece4 100%);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
-      user-select: none;
-    }
-
-    .scratch-art {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-      touch-action: none;
-    }
-
-    #scratchCanvas:active {
-      cursor: grabbing;
+    .faq-a {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
     }
 
     @media (max-width: 860px) {
       .layout {
         grid-template-columns: 1fr;
       }
-      .summary-box {
+      .right-col {
         position: static;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Скретч-карта при вході -->
-  <div class="scratch-overlay" id="scratchOverlay">
-    <div class="scratch-top-text">Потріть картку</div>
-    <div class="scratch-frame" id="scratchFrame">
-      <div class="scratch-art">
-        <!-- Велосипедист у профіль + велика велосипедна сумка на рамі -->
-        <svg viewBox="0 0 420 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <line x1="24" y1="172" x2="396" y2="172" stroke="#c7bfb4" stroke-width="4" stroke-linecap="round"/>
-          <line x1="68" y1="182" x2="128" y2="182" stroke="#dfd8cd" stroke-width="3" stroke-linecap="round"/>
-          <line x1="255" y1="182" x2="330" y2="182" stroke="#dfd8cd" stroke-width="3" stroke-linecap="round"/>
+  <div class="page-content" id="pageContent">
+    <div class="wrap">
+      <header class="hero">
+        <h1>Розрахунок співпраці</h1>
+        <p>Відмічайте потрібні напрямки та майданчики нижче, щоб кастомізувати формат під ваші цілі.</p>
+      </header>
 
-          <!-- Заднє колесо -->
-          <circle cx="130" cy="134" r="36" fill="none" stroke="#1d1b18" stroke-width="5"/>
-          <circle cx="130" cy="134" r="28" fill="none" stroke="#9e9589" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <circle cx="130" cy="134" r="5" fill="#1d1b18"/>
+      <div class="layout">
+        <!-- Лівий стовпчик -->
+        <div class="left-col">
+          <section class="box">
+            <div class="box-title">Стратегія, просування та пошук клієнтів</div>
+            <div class="box-sub sans">Знижка 20% при виборі 3–5 послуг • Повний комплекс (усі 6) — 12 000 грн</div>
 
-          <!-- Переднє колесо -->
-          <circle cx="290" cy="134" r="36" fill="none" stroke="#1d1b18" stroke-width="5"/>
-          <circle cx="290" cy="134" r="28" fill="none" stroke="#9e9589" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <circle cx="290" cy="134" r="5" fill="#1d1b18"/>
+            <div class="rule-banner sans" id="packageHint">
+              Оберіть <strong>3–5 послуг</strong> у цьому блоці для знижки <strong>−20%</strong> або всі <strong>6 послуг</strong> за <strong>12 000 грн</strong> (замість 18 500 грн).
+            </div>
 
-          <!-- Рама -->
-          <polyline points="130,134 188,134 252,84 172,84 130,134" fill="none" stroke="#3b3630" stroke-width="4.5" stroke-linejoin="round"/>
-          <line x1="188" y1="134" x2="166" y2="66" stroke="#3b3630" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="252" y1="84" x2="290" y2="134" stroke="#3b3630" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="246" y1="68" x2="255" y2="90" stroke="#3b3630" stroke-width="4.5" stroke-linecap="round"/>
+            <div class="items sans">
+              <label class="item" id="row-rozbir">
+                <div class="item-left">
+                  <input type="checkbox" class="main-chk" data-id="rozbir" data-name="Початковий розбір із супроводом" data-price="2000" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Початковий розбір із супроводом</div>
+                    <div class="item-desc">Розбір проєкту, покроковий план дій та супровід у процесі роботи</div>
+                  </div>
+                </div>
+                <div class="item-price" id="price-rozbir">2 000 грн</div>
+              </label>
 
-          <!-- Велика велосипедна сумка на рамі -->
-          <polygon points="175,88 246,88 193,129 184,129" fill="#b85d38" stroke="#1d1b18" stroke-width="2.5" stroke-linejoin="round"/>
-          <line x1="180" y1="96" x2="236" y2="96" stroke="#fff7f2" stroke-width="2" stroke-dasharray="3 2"/>
-          <rect x="190" y="83" width="6" height="9" rx="2" fill="#1d1b18"/>
-          <rect x="224" y="83" width="6" height="9" rx="2" fill="#1d1b18"/>
-          <!-- Підрамна / кермова сумка -->
-          <rect x="255" y="74" width="22" height="16" rx="6" fill="#245643" stroke="#1d1b18" stroke-width="2.2"/>
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" class="main-chk" data-id="audit" data-name="Аудит" data-price="500" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Аудит</div>
+                    <div class="item-desc">Перевірка поточної упаковки та точок росту</div>
+                  </div>
+                </div>
+                <div class="item-price">500 грн</div>
+              </label>
 
-          <!-- Кермо та сідло -->
-          <path d="M242,68 L260,68 C266,68 268,75 262,79" fill="none" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/>
-          <line x1="154" y1="66" x2="177" y2="66" stroke="#1d1b18" stroke-width="5" stroke-linecap="round"/>
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" class="main-chk" data-id="strategy" data-name="Стратегія" data-price="1000" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Стратегія</div>
+                    <div class="item-desc">Рубрики, позиціонування та логіка просування</div>
+                  </div>
+                </div>
+                <div class="item-price">1 000 грн</div>
+              </label>
 
-          <!-- Велосипедист -->
-          <polyline points="168,64 196,98 188,134" fill="none" stroke="#4d473f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M168,62 L212,42" stroke="#245643" stroke-width="11" stroke-linecap="round"/>
-          <polyline points="210,44 234,58 256,68" fill="none" stroke="#d98242" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="225" cy="30" r="10" fill="#f3d5a5" stroke="#1d1b18" stroke-width="2"/>
-          <path d="M214,29 C215,18 234,18 237,29 Z" fill="#245643" stroke="#1d1b18" stroke-width="2"/>
-        </svg>
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" class="main-chk" data-id="linkedin" data-name="LinkedIn (пости + коментинг + пошук клієнтів)" data-price="7000" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">LinkedIn (пости + коментинг + пошук клієнтів)</div>
+                    <div class="item-desc">Ведення, активність та залучення клієнтів / партнерів</div>
+                  </div>
+                </div>
+                <div class="item-price">7 000 грн</div>
+              </label>
+
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" class="main-chk" data-id="threads" data-name="Threads (пости + коментинг + пошук клієнтів)" data-price="5000" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Threads (пости + коментинг + пошук клієнтів)</div>
+                    <div class="item-desc">Публікації, коментинг та пошук зацікавлених клієнтів</div>
+                  </div>
+                </div>
+                <div class="item-price">5 000 грн</div>
+              </label>
+
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" class="main-chk" data-id="email" data-name="Email (пошук клієнтів та партнерів)" data-price="3000" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Email (пошук клієнтів та партнерів)</div>
+                    <div class="item-desc">Підбір контактів та аутрич для співпраці</div>
+                  </div>
+                </div>
+                <div class="item-price">3 000 грн</div>
+              </label>
+            </div>
+          </section>
+
+          <section class="box">
+            <div class="box-title">Візуал</div>
+            <div class="box-sub sans">При замовленні будь-якого візуалу — початковий розбір (2 000 грн) у подарунок</div>
+
+            <div class="items sans">
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" id="chk-pack" data-name="Оформлення сторінки соцмережі" data-price="1500" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Оформлення сторінки соцмережі</div>
+                    <div class="item-desc">9 постів, 9 хайлайтс іконок, біо, 2 каруселі</div>
+                  </div>
+                </div>
+                <div class="item-price">1 500 грн</div>
+              </label>
+
+              <div class="counter-item" id="row-stories">
+                <div>
+                  <div class="item-name">Сторіс</div>
+                  <div class="item-desc">100 грн / шт • від 5 сторіс — 50 грн / шт</div>
+                </div>
+                <div class="counter-btns">
+                  <button type="button" class="btn-q" onclick="stepQty('stories', -1)">−</button>
+                  <span class="q-num" id="qty-stories">0</span>
+                  <button type="button" class="btn-q" onclick="stepQty('stories', 1)">+</button>
+                  <span class="item-price" id="sum-stories" style="margin-left: 6px;">0 грн</span>
+                </div>
+              </div>
+
+              <div class="counter-item" id="row-posts">
+                <div>
+                  <div class="item-name">Пости</div>
+                  <div class="item-desc">150 грн / шт • від 5 постів — 100 грн / шт</div>
+                </div>
+                <div class="counter-btns">
+                  <button type="button" class="btn-q" onclick="stepQty('posts', -1)">−</button>
+                  <span class="q-num" id="qty-posts">0</span>
+                  <button type="button" class="btn-q" onclick="stepQty('posts', 1)">+</button>
+                  <span class="item-price" id="sum-posts" style="margin-left: 6px;">0 грн</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="box">
+            <div class="box-title">Пробний формат</div>
+            <div class="box-sub sans">Тестовий формат для старту та перевірки зв'язки в роботі</div>
+
+            <div class="items sans">
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" id="chk-trial" data-name="Пробний тиждень" data-price="3600" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Пробний тиждень</div>
+                    <div class="item-desc">Ви отримаєте всі розбори, мій саппорт, усі цільові дії — усе зручно упаковане в Notion або окремим сайтом (як вам зручніше). Протягом цього тижня я сама займаюся пошуком клієнтів і показую вам, як і де це робити, прописую скрипти для спілкування з ними на різних майданчиках, упаковую необхідні ваші соцмережі під роботу (не включає дизайн) і завжди залишаюся на зв'язку після!</div>
+                  </div>
+                </div>
+                <div class="item-price">3 600 грн</div>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <!-- Правий стовпчик -->
+        <div class="right-col">
+          <aside class="summary-box">
+            <div class="summary-head">
+              <h2>Ваш розрахунок</h2>
+              <span class="count-chip sans" id="selectedCount">0 обрано</span>
+            </div>
+
+            <div class="selected-preview sans" id="selectedList">
+              <div class="empty-msg">Оберіть послуги зліва, щоб сформувати кошторис</div>
+            </div>
+
+            <div class="meta-line sans">
+              <span>Сума без знижки:</span>
+              <span id="rawTotal">0 грн</span>
+            </div>
+            <div class="meta-line sans discount" id="discountRow" style="display: none;">
+              <span>Знижка:</span>
+              <span id="discountAmount">−0 грн</span>
+            </div>
+
+            <div class="total-panel sans">
+              <span class="total-label">Разом до сплати</span>
+              <span class="total-price" id="finalTotal">0 грн</span>
+            </div>
+
+            <div id="extraNotes" class="sans"></div>
+
+            <button type="button" class="copy-btn sans" id="copyBtn" onclick="copyEstimate()">
+              Скопіювати розрахунок для відправки
+            </button>
+          </aside>
+
+          <button type="button" class="faq-trigger-btn sans" onclick="openFaq()">
+            <span>Часті запитання</span>
+            <span>→</span>
+          </button>
+        </div>
       </div>
-      <canvas id="scratchCanvas"></canvas>
     </div>
   </div>
 
-  <!-- Основна сторінка у два стовпчики -->
-  <div class="wrap">
-    <header class="hero">
-      <h1>Розрахунок співпраці</h1>
-      <p>Відмічайте потрібні напрямки та майданчики нижче, щоб кастомізувати формат під ваші цілі.</p>
-    </header>
-
-    <div class="layout">
-      <!-- Лівий стовпчик -->
-      <div class="left-col">
-        <section class="box">
-          <div class="box-title">Стратегія, просування та пошук клієнтів</div>
-          <div class="box-sub sans">Знижка 20% при виборі 3–5 послуг • Повний комплекс (усі 6) — 12 000 грн</div>
-
-          <div class="rule-banner sans" id="packageHint">
-            Оберіть <strong>3–5 послуг</strong> у цьому блоці для знижки <strong>−20%</strong> або всі <strong>6 послуг</strong> за <strong>12 000 грн</strong> (замість 18 500 грн).
-          </div>
-
-          <div class="items sans">
-            <label class="item" id="row-rozbir">
-              <div class="item-left">
-                <input type="checkbox" class="main-chk" data-id="rozbir" data-name="Початковий розбір із супроводом" data-price="2000" onchange="recalc()" />
-                <div>
-                  <div class="item-name">Початковий розбір із супроводом</div>
-                  <div class="item-desc">Розбір проєкту, план дій та супровід у процесі роботи</div>
-                </div>
-              </div>
-              <div class="item-price" id="price-rozbir">2 000 грн</div>
-            </label>
-
-            <label class="item">
-              <div class="item-left">
-                <input type="checkbox" class="main-chk" data-id="audit" data-name="Аудит" data-price="500" onchange="recalc()" />
-                <div>
-                  <div class="item-name">Аудит</div>
-                  <div class="item-desc">Перевірка поточної упаковки та точок росту</div>
-                </div>
-              </div>
-              <div class="item-price">500 грн</div>
-            </label>
-
-            <label class="item">
-              <div class="item-left">
-                <input type="checkbox" class="main-chk" data-id="strategy" data-name="Стратегія" data-price="1000" onchange="recalc()" />
-                <div>
-                  <div class="item-name">Стратегія</div>
-                  <div class="item-desc">Рубрики, позиціонування та логіка просування</div>
-                </div>
-              </div>
-              <div class="item-price">1 000 грн</div>
-            </label>
-
-            <label class="item">
-              <div class="item-left">
-                <input type="checkbox" class="main-chk" data-id="linkedin" data-name="LinkedIn (пости + коментинг + пошук клієнтів)" data-price="7000" onchange="recalc()" />
-                <div>
-                  <div class="item-name">LinkedIn (пости + коментинг + пошук клієнтів)</div>
-                  <div class="item-desc">Ведення, активність та залучення клієнтів / партнерів</div>
-                </div>
-              </div>
-              <div class="item-price">7 000 грн</div>
-            </label>
-
-            <label class="item">
-              <div class="item-left">
-                <input type="checkbox" class="main-chk" data-id="threads" data-name="Threads (пости + коментинг + пошук клієнтів)" data-price="5000" onchange="recalc()" />
-                <div>
-                  <div class="item-name">Threads (пости + коментинг + пошук клієнтів)</div>
-                  <div class="item-desc">Публікації, коментинг та пошук зацікавлених клієнтів</div>
-                </div>
-              </div>
-              <div class="item-price">5 000 грн</div>
-            </label>
-
-            <label class="item">
-              <div class="item-left">
-                <input type="checkbox" class="main-chk" data-id="email" data-name="Email (пошук клієнтів та партнерів)" data-price="3000" onchange="recalc()" />
-                <div>
-                  <div class="item-name">Email (пошук клієнтів та партнерів)</div>
-                  <div class="item-desc">Підбір контактів та аутрич для співпраці</div>
-                </div>
-              </div>
-              <div class="item-price">3 000 грн</div>
-            </label>
-          </div>
-        </section>
-
-        <section class="box">
-          <div class="box-title">Візуал</div>
-          <div class="box-sub sans">При замовленні будь-якого візуалу — початковий розбір (2 000 грн) у подарунок</div>
-
-          <div class="items sans">
-            <label class="item">
-              <div class="item-left">
-                <input type="checkbox" id="chk-pack" data-name="Оформлення сторінки соцмережі" data-price="1500" onchange="recalc()" />
-                <div>
-                  <div class="item-name">Оформлення сторінки соцмережі</div>
-                  <div class="item-desc">9 постів, 9 хайлайтс іконок, біо, 2 каруселі</div>
-                </div>
-              </div>
-              <div class="item-price">1 500 грн</div>
-            </label>
-
-            <div class="counter-item" id="row-stories">
-              <div>
-                <div class="item-name">Сторіс</div>
-                <div class="item-desc">100 грн / шт • від 5 сторіс — 50 грн / шт</div>
-              </div>
-              <div class="counter-btns">
-                <button type="button" class="btn-q" onclick="stepQty('stories', -1)">−</button>
-                <span class="q-num" id="qty-stories">0</span>
-                <button type="button" class="btn-q" onclick="stepQty('stories', 1)">+</button>
-                <span class="item-price" id="sum-stories" style="margin-left: 6px;">0 грн</span>
-              </div>
-            </div>
-
-            <div class="counter-item" id="row-posts">
-              <div>
-                <div class="item-name">Пости</div>
-                <div class="item-desc">150 грн / шт • від 5 постів — 100 грн / шт</div>
-              </div>
-              <div class="counter-btns">
-                <button type="button" class="btn-q" onclick="stepQty('posts', -1)">−</button>
-                <span class="q-num" id="qty-posts">0</span>
-                <button type="button" class="btn-q" onclick="stepQty('posts', 1)">+</button>
-                <span class="item-price" id="sum-posts" style="margin-left: 6px;">0 грн</span>
-              </div>
-            </div>
-          </div>
-        </section>
+  <!-- Попап Часті запитання на весь екран поверх заблюреної сторінки -->
+  <div class="faq-backdrop sans" id="faqBackdrop" onclick="handleBackdropClick(event)">
+    <div class="faq-modal">
+      <div class="faq-header">
+        <h2>Часті запитання</h2>
+        <button type="button" class="faq-close" onclick="closeFaq()">Закрити ✕</button>
       </div>
 
-      <!-- Правий стовпчик -->
-      <aside class="summary-box">
-        <div class="summary-head">
-          <h2>Ваш розрахунок</h2>
-          <span class="count-chip sans" id="selectedCount">0 обрано</span>
+      <div class="faq-list">
+        <div class="faq-card">
+          <div class="faq-q">Як відбувається співпраця?</div>
+          <div class="faq-a">
+            Починаємо з аналізу проєкту, поточної подачі та задач. Далі визначаємо пріоритетні напрямки й майданчики, збираємо логіку дій і переходимо до реалізації — у форматі розбору, окремих послуг, ведення або пробного тижня.
+          </div>
         </div>
 
-        <div class="selected-preview sans" id="selectedList">
-          <div class="empty-msg">Оберіть послуги зліва, щоб сформувати кошторис</div>
+        <div class="faq-card">
+          <div class="faq-q">Що саме я використовую для пошуку клієнтів і просування?</div>
+          <div class="faq-a">
+            Збираю ліди за сформованим мною ICP (портретом клієнта) через спеціальні платформи, прописую тексти й скриптові повідомлення та відписую релевантним лідам. Працюю з майданчиками на кшталт LinkedIn та Threads — важливу роль тут відіграють регулярний постинг і цілеспрямований коментинг, щоб залучати увагу та теплі контакти.
+          </div>
         </div>
 
-        <div class="meta-line sans">
-          <span>Сума без знижки:</span>
-          <span id="rawTotal">0 грн</span>
-        </div>
-        <div class="meta-line sans discount" id="discountRow" style="display: none;">
-          <span>Знижка:</span>
-          <span id="discountAmount">−0 грн</span>
+        <div class="faq-card">
+          <div class="faq-q">Що входить у початковий розбір?</div>
+          <div class="faq-a">
+            У початковому розборі я розбираю вашу ситуацію, підсвічую ключові точки росту та збираю для вас зрозумілі кроки, які потрібно робити далі, щоб рухатися системно без хаосу.
+          </div>
         </div>
 
-        <div class="total-panel sans">
-          <span class="total-label">Разом до сплати</span>
-          <span class="total-price" id="finalTotal">0 грн</span>
+        <div class="faq-card">
+          <div class="faq-q">Що отримує клієнт у результаті роботи та пробного тижня?</div>
+          <div class="faq-a">
+            Ви отримуєте структуровані розбори, мою підтримку, виконані цільові дії, скрипти для спілкування на різних майданчиках та упаковку необхідних соцмереж під роботу (без дизайну). Протягом тижня я сама шукаю клієнтів і показую вам, як і де це робити. Усе зручно пакується у Notion або окремим сайтом — як вам комфортніше, а після завершення я залишаюся на зв'язку.
+          </div>
         </div>
 
-        <div id="extraNotes" class="sans"></div>
-
-        <button type="button" class="copy-btn sans" id="copyBtn" onclick="copyEstimate()">
-          Скопіювати розрахунок для відправки
-        </button>
-      </aside>
+        <div class="faq-card">
+          <div class="faq-q">Як можна гнучко зібрати формат під себе?</div>
+          <div class="faq-a">
+            Можна обрати лише потрібні позиції в калькуляторі: наприклад, взяти аудит і стратегію, підключити LinkedIn або Threads, замовити візуал (з яким початковий розбір іде в подарунок) або почати з пробного тижня.
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     const state = {
       stories: 0,
-      posts: 0,
-      dismissed: false
+      posts: 0
     };
 
     function fmt(n) {
@@ -679,6 +763,10 @@
       const packChecked = packEl.checked;
       packEl.closest('.item').classList.toggle('checked', packChecked);
 
+      const trialEl = document.getElementById('chk-trial');
+      const trialChecked = trialEl.checked;
+      trialEl.closest('.item').classList.toggle('checked', trialChecked);
+
       const storiesCost = state.stories === 0 ? 0 : state.stories * (state.stories >= 5 ? 50 : 100);
       const postsCost = state.posts === 0 ? 0 : state.posts * (state.posts >= 5 ? 100 : 150);
 
@@ -689,6 +777,7 @@
 
       const hasVisual = packChecked || state.stories > 0 || state.posts > 0;
       const visualRaw = (packChecked ? 1500 : 0) + storiesCost + postsCost;
+      const trialRaw = trialChecked ? 3600 : 0;
 
       const priceRozbir = document.getElementById('price-rozbir');
       if (hasVisual) {
@@ -727,6 +816,9 @@
       if (state.posts > 0) {
         previewLines.push(`<div class="sel-row"><span>Пости (${state.posts} шт)</span><strong>${fmt(postsCost)}</strong></div>`);
       }
+      if (trialChecked) {
+        previewLines.push(`<div class="sel-row"><span>Пробний тиждень</span><strong>${fmt(3600)}</strong></div>`);
+      }
 
       let mainFinal = mainEffective;
       let pkgMsg = '';
@@ -739,12 +831,12 @@
         pkgMsg = `Знижка −20% за пакет із ${mainCount} послуг.`;
       }
 
-      const rawTotal = mainRaw + visualRaw;
-      const finalTotal = mainFinal + visualRaw;
+      const rawTotal = mainRaw + visualRaw + trialRaw;
+      const finalTotal = mainFinal + visualRaw + trialRaw;
       const saved = Math.max(0, rawTotal - finalTotal);
 
       const visualCount = (packChecked ? 1 : 0) + (state.stories > 0 ? 1 : 0) + (state.posts > 0 ? 1 : 0);
-      const totalSelected = mainCount + visualCount;
+      const totalSelected = mainCount + visualCount + (trialChecked ? 1 : 0);
 
       document.getElementById('selectedCount').textContent = totalSelected + ' обрано';
       document.getElementById('selectedList').innerHTML = previewLines.length
@@ -785,100 +877,27 @@
       setTimeout(() => { btn.textContent = prev; }, 1600);
     }
 
-    function closeScratch() {
-      if (state.dismissed) return;
-      state.dismissed = true;
-      document.getElementById('scratchOverlay').classList.add('hidden');
+    function openFaq() {
+      document.getElementById('faqBackdrop').classList.add('open');
+      document.getElementById('pageContent').classList.add('blurred');
     }
 
-    function initScratch() {
-      const frame = document.getElementById('scratchFrame');
-      const canvas = document.getElementById('scratchCanvas');
-      if (!frame || !canvas || state.dismissed) return;
-
-      const rect = frame.getBoundingClientRect();
-      const w = rect.width || 450;
-      const h = rect.height || 235;
-      canvas.width = w;
-      canvas.height = h;
-
-      const ctx = canvas.getContext('2d');
-      ctx.globalCompositeOperation = 'source-over';
-
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#d2d6dc');
-      grad.addColorStop(0.5, '#bcc2cb');
-      grad.addColorStop(1, '#a3aab5');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
-      for (let i = 0; i < 80; i++) {
-        ctx.beginPath();
-        ctx.arc(Math.random() * w, Math.random() * h, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.fillStyle = '#1d1b18';
-      ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Потріть картку', w / 2, h / 2);
-
-      let drawing = false;
-      let moves = 0;
-
-      function pos(e) {
-        const r = canvas.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: cx - r.left, y: cy - r.top };
-      }
-
-      function checkProgress() {
-        if (state.dismissed) return;
-        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let cleared = 0;
-        let total = 0;
-        for (let i = 3; i < data.length; i += 4 * 12) {
-          total++;
-          if (data[i] < 128) cleared++;
-        }
-        if (cleared / total >= 0.7) {
-          setTimeout(closeScratch, 500);
-        }
-      }
-
-      function paint(e) {
-        if (!drawing || state.dismissed) return;
-        e.preventDefault();
-        const p = pos(e);
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 20, 0, Math.PI * 2);
-        ctx.fill();
-        moves++;
-        if (moves % 10 === 0) checkProgress();
-      }
-
-      canvas.onmousedown = (e) => { drawing = true; paint(e); };
-      canvas.onmousemove = paint;
-      window.addEventListener('mouseup', () => {
-        if (drawing) { drawing = false; checkProgress(); }
-      });
-
-      canvas.ontouchstart = (e) => { drawing = true; paint(e); };
-      canvas.ontouchmove = paint;
-      canvas.ontouchend = () => {
-        if (drawing) { drawing = false; checkProgress(); }
-      };
+    function closeFaq() {
+      document.getElementById('faqBackdrop').classList.remove('open');
+      document.getElementById('pageContent').classList.remove('blurred');
     }
 
-    window.addEventListener('load', () => {
-      recalc();
-      initScratch();
+    function handleBackdropClick(e) {
+      if (e.target.id === 'faqBackdrop') {
+        closeFaq();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeFaq();
     });
-    window.addEventListener('resize', initScratch);
+
+    window.addEventListener('load', recalc);
   </script>
 </body>
 </html>
