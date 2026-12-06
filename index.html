@@ -78,6 +78,301 @@
       max-width: 760px;
     }
 
+    /* Main Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .mode-tab {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(29, 27, 24, 0.03);
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: #d4b6a6;
+      color: var(--text-main);
+      background: #fffdfb;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(184, 93, 56, 0.22);
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(29, 27, 24, 0.06);
+      color: var(--text-muted);
+    }
+
+    .mode-tab.active .tab-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Guide View Styles */
+    .guide-view {
+      display: none;
+    }
+
+    .guide-view.active {
+      display: block;
+    }
+
+    .guide-intro {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
+    }
+
+    .guide-intro h2 {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .guide-intro p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .guide-quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guide-pill {
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .guide-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #f0cfc0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .step-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .step-body {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-body strong {
+      color: var(--text-main);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .step-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .mini-box {
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+
+    .mini-box-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-box p, .mini-box ul {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .mini-box ul {
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .forest-callout {
+      margin-top: 6px;
+      background: var(--forest-soft);
+      border: 1px solid #cce3d7;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+      color: var(--forest);
+      line-height: 1.55;
+    }
+
+    .guide-cta-box {
+      margin-top: 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--forest);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .guide-cta-text h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .guide-cta-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 620px;
+      line-height: 1.6;
+    }
+
+    .guide-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+
+    .cta-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .cta-secondary {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid #cce3d7;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+
+    .cta-secondary:hover {
+      background: #dceee4;
+    }
+
     /* Two-column layout */
     .layout {
       display: grid;
@@ -594,6 +889,10 @@
       .right-col {
         position: static;
       }
+      .step-grid,
+      .step-grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -602,10 +901,20 @@
     <div class="wrap">
       <header class="hero">
         <h1>Розрахунок співпраці</h1>
-        <p>Відмічайте потрібні напрямки та майданчики нижче, щоб кастомізувати формат під ваші цілі.</p>
+        <p>Відмічайте потрібні напрямки та майданчики нижче, щоб кастомізувати формат під ваші цілі, або відкрийте покроковий гайд для старту.</p>
       </header>
 
-      <div class="layout">
+      <nav class="mode-tabs sans" aria-label="Розділи сторінки">
+        <button type="button" class="mode-tab active" id="tabBtnCalc" onclick="switchTab('calc')">
+          <span>Калькулятор співпраці</span>
+        </button>
+        <button type="button" class="mode-tab" id="tabBtnGuide" onclick="switchTab('guide')">
+          <span>Покроковий гайд для старту</span>
+          <span class="tab-badge">8 кроків</span>
+        </button>
+      </nav>
+
+      <div class="layout" id="calcView">
         <!-- Лівий стовпчик -->
         <div class="left-col">
           <section class="box">
@@ -815,6 +1124,270 @@
           </div>
         </div>
       </div>
+
+      <!-- Вкладка: Покроковий гайд для старту -->
+      <section class="guide-view" id="guideView" aria-label="Покроковий гайд для старту">
+        <div class="guide-intro">
+          <h2>Покроковий гайд для старту: як залучати клієнтів через контент та активний пошук</h2>
+          <p class="sans">
+            Базова дорожня карта для тих, хто хоче системно вести соцмережі, отримувати вхідні заявки та шукати клієнтів без хаосу. Нижче зібрано послідовний фундамент від аналізу сторінки до перших діалогів за ICP.
+          </p>
+          <div class="guide-quick-nav sans">
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-1')">1. Аналіз сторінки</button>
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-2')">2. Конкуренти</button>
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-3')">3. Ніша та ЦА</button>
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-4')">4. Рубрики й теги</button>
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-5')">5. Стратегія</button>
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-6')">6. Упаковка майданчиків</button>
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-7')">7. Коментинг і постинг</button>
+            <button type="button" class="guide-pill" onclick="scrollToStep('step-8')">8. Лідогенерація за ICP</button>
+          </div>
+        </div>
+
+        <div class="guide-steps sans">
+          <!-- Крок 1 -->
+          <article class="step-card" id="step-1">
+            <div class="step-head">
+              <span class="step-badge">Крок 1 з 8</span>
+            </div>
+            <h3 class="step-title">Аудит та аналіз поточної сторінки</h3>
+            <div class="step-body">
+              <p>
+                Будь-яке просування починається не з нових постів, а з чесного погляду на те, що бачить людина у перші 3 секунди переходу в профіль. Якщо незрозуміло, чим ви корисні та як з вами почати роботу, навіть хороший трафік зливається в нуль.
+              </p>
+              <ul class="step-list">
+                <li><strong>Поставте конкретну ціль сторінки:</strong> наприклад, отримувати теплі ліди в особисті, запити на консультацію або цільові переходи, а не просто «вести акаунт для галочки».</li>
+                <li><strong>Перевірте шлях клієнта:</strong> чи легко знайти ваші умови, кейси, приклади робіт та контакти без зайвих кроків.</li>
+                <li><strong>Зафіксуйте вузькі місця:</strong> де саме люди губляться або не доходять до повідомлення в дірект.</li>
+              </ul>
+              <div class="forest-callout">
+                <strong>Як я допомагаю на цьому етапі:</strong> у форматі <em>Початкового розбору із супроводом (2 000 грн)</em> або окремого аудиту я підсвічую конкретні точки росту вашої сторінки та складаю зрозумілий план дій без води.
+              </div>
+            </div>
+          </article>
+
+          <!-- Крок 2 -->
+          <article class="step-card" id="step-2">
+            <div class="step-head">
+              <span class="step-badge">Крок 2 з 8</span>
+            </div>
+            <h3 class="step-title">Аналіз конкурентів та позиціонування</h3>
+            <div class="step-body">
+              <p>
+                На старті не потрібно вигадувати велосипед, але критично важливо не копіювати чужі шаблони один в один. Подивіться на 5–7 сильних гравців у вашій та суміжних нішах.
+              </p>
+              <ul class="step-list">
+                <li><strong>Сплануйте своє позиціонування:</strong> сформулюйте, кому саме ви допомагаєте і яке завдання закриваєте, замість сухих і загальних назв професії.</li>
+                <li><strong>Вивчіть чужі коментарі:</strong> саме там видно живі питання, сумніви та заперечення людей, які вже готові купувати.</li>
+                <li><strong>Знайдіть свою відмінність:</strong> через гнучкі формати старту, прозорість процесу або вузьку спеціалізацію.</li>
+              </ul>
+              <div class="forest-callout">
+                <strong>Поглиблена робота:</strong> у рамках індивідуального розбору або стратегії я детально аналізую конкурентів у вашій ніші та допомагаю відлаштувати позиціонування, яке виділяє вас серед однотипних профілів.
+              </div>
+            </div>
+          </article>
+
+          <!-- Крок 3 -->
+          <article class="step-card" id="step-3">
+            <div class="step-head">
+              <span class="step-badge">Крок 3 з 8</span>
+            </div>
+            <h3 class="step-title">Аналіз ніші та цільової аудиторії (ЦА)</h3>
+            <div class="step-body">
+              <p>
+                Коли ви пишете «для всіх», не відгукується ніхто. Ваше завдання на цьому кроці — зрозуміти реальну поведінку ваших потенційних клієнтів.
+              </p>
+              <ul class="step-list">
+                <li><strong>Дослідіть, як ваша ЦА споживає контент:</strong> чи читають вони короткі нотатки в Threads, дивляться візуальні каруселі в Instagram чи шукають підрядників у LinkedIn.</li>
+                <li><strong>Виділіть головні болі й задачі:</strong> люди купують те, що допомагає їм <strong>зекономити час, гроші або власні ресурси</strong> чи прибрати хаос у процесах.</li>
+                <li><strong>Сформуйте базовий ICP (портрет ідеального клієнта):</strong> хто ця людина, яка в неї ніша, масштаб проєкту та за якими ознаками її можна знайти в мережі.</li>
+              </ul>
+              <div class="forest-callout">
+                <strong>Як я це роблю в проєктах:</strong> я прописую детальний ICP під ваш продукт, щоб ви чітко розуміли, де саме зосереджена ваша аудиторія і якими словами до неї звертатися.
+              </div>
+            </div>
+          </article>
+
+          <!-- Крок 4 -->
+          <article class="step-card" id="step-4">
+            <div class="step-head">
+              <span class="step-badge">Крок 4 з 8</span>
+            </div>
+            <h3 class="step-title">Рубрики та ключові слова / теги</h3>
+            <div class="step-body">
+              <p>
+                Щоб не сидіти щодня перед порожнім екраном із думкою «що сьогодні запостити», зберіть 4 базові рубрики, які легко комбінувати між собою. Тексти варто публікувати регулярно (наприклад, кілька разів на тиждень у розгорнутому форматі + короткі думки щодня):
+              </p>
+              <div class="step-grid">
+                <div class="mini-box">
+                  <div class="mini-box-title">1. Нішеві інсайти</div>
+                  <p>Ваші спостереження з практики, неочевидні висновки у вашій ніші та розбори типових помилок, які заважають клієнтам рости.</p>
+                </div>
+                <div class="mini-box">
+                  <div class="mini-box-title">2. Свіжа новина або тренд</div>
+                  <p>Те, про що у вашій темі ще майже ніхто не говорить: нові інструменти, зміни алгоритмів чи свіжі підходи в роботі.</p>
+                </div>
+                <div class="mini-box">
+                  <div class="mini-box-title">3. Показуйте проєкт зсередини</div>
+                  <p>Демонструйте, як саме влаштована ваша робота, процеси, робочі таблиці, етапи підготовки та реальні робочі моменти.</p>
+                </div>
+                <div class="mini-box">
+                  <div class="mini-box-title">4. Практична користь для клієнта</div>
+                  <p>Інсайти та рішення, які реально зацікавлять вашу ЦА: як зекономити їхній час, гроші або ресурси прямо зараз.</p>
+                </div>
+              </div>
+              <p>
+                <strong>Ключові слова та теги:</strong> обов'язково вшивайте релевантні ключові слова прямо у тексти постів, шапку профілю та описи — пошук у Threads, Instagram та LinkedIn індексує саме сенси й ключові запити всередині тексту.
+              </p>
+              <div class="forest-callout">
+                <strong>Під ключ:</strong> у послузі <em>Стратегія</em> я прописую індивідуальну матрицю рубрик, тем і ключових тегів конкретно під вашу нішу.
+              </div>
+            </div>
+          </article>
+
+          <!-- Крок 5 -->
+          <article class="step-card" id="step-5">
+            <div class="step-head">
+              <span class="step-badge">Крок 5 з 8</span>
+            </div>
+            <h3 class="step-title">Контент-стратегія та дисципліна</h3>
+            <div class="step-body">
+              <p>
+                Хаотичні ривки «постю 3 дні поспіль, а потім зникаю на місяць» не дають накопичувального ефекту. У контенті виграє система.
+              </p>
+              <ul class="step-list">
+                <li><strong>Дисципліна дає головну перевагу:</strong> регулярність виділяє вас на фоні 80% конкурентів, які здаються через два тижні.</li>
+                <li><strong>Міксуйте суху експертизу з особистим кутом:</strong> людям цікаво купувати у живої людини, тому додавайте власний погляд, робочі історії та характер.</li>
+                <li><strong>Оцінюйте результат за цифрами:</strong> відстежуйте охоплення та коментарі в розрізі кожної рубрики, щоб підсилювати те, що реально чіпляє, а не діяти навмання.</li>
+              </ul>
+              <div class="forest-callout">
+                <strong>Поглиблена робота:</strong> я допомагаю зібрати цілісну контент-стратегію, щоб кожен допис і сторіс вели людину до цільової дії, а не просто збирали випадкові перегляди.
+              </div>
+            </div>
+          </article>
+
+          <!-- Крок 6 -->
+          <article class="step-card" id="step-6">
+            <div class="step-head">
+              <span class="step-badge">Крок 6 з 8</span>
+            </div>
+            <h3 class="step-title">Упаковка майданчиків: Threads, Instagram, LinkedIn</h3>
+            <div class="step-body">
+              <p>
+                Кожна соцмережа має свою логіку сприйняття, тому важливо адаптувати упаковку під особливості конкретного майданчика:
+              </p>
+              <div class="step-grid-3">
+                <div class="mini-box">
+                  <div class="mini-box-title">Instagram</div>
+                  <ul>
+                    <li>Зрозуміле біо з оффером та закликом до дії.</li>
+                    <li>Візуальна база: сітка з 9 постів, 9 іконок хайлайтс та 2 інформативні каруселі.</li>
+                    <li>Закріплені пости з умовами співпраці, кейсами та легким входом.</li>
+                  </ul>
+                </div>
+                <div class="mini-box">
+                  <div class="mini-box-title">Threads</div>
+                  <ul>
+                    <li>Чіткий опис профілю без зайвої води.</li>
+                    <li>Закріплений пост-знайомство: що ви робите, який спектр задач закриваєте і як легко почати.</li>
+                    <li>Короткі живі думки на 3–6 рядків замість довгих «підручникових» простирадл.</li>
+                  </ul>
+                </div>
+                <div class="mini-box">
+                  <div class="mini-box-title">LinkedIn</div>
+                  <ul>
+                    <li>Заголовок профілю як вітрина: не просто посада, а що ви робите і для кого.</li>
+                    <li>Сторінка заповнена максимумом ключових слів, органічно вшитих у текст.</li>
+                    <li>Фокус на професійний ріст та експертність із живим особистим кутом.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="forest-callout">
+                <strong>Як я допомагаю з упаковкою:</strong> можу підготувати візуальне оформлення сторінки (9 постів, 9 хайлайтс, біо, 2 каруселі — 1 500 грн, і тоді початковий розбір ви отримуєте у подарунок) або упакувати соцмережі під роботу в межах <em>Пробного тижня</em>.
+              </div>
+            </div>
+          </article>
+
+          <!-- Крок 7 -->
+          <article class="step-card" id="step-7">
+            <div class="step-head">
+              <span class="step-badge">Крок 7 з 8</span>
+            </div>
+            <h3 class="step-title">Коментинг та регулярний постинг</h3>
+            <div class="step-body">
+              <p>
+                На старті нові пости бачить невелике коло людей. Головний прискорювач охоплень і перших знайомств — правильна комбінація постингу й активного коментингу.
+              </p>
+              <div class="step-grid">
+                <div class="mini-box">
+                  <div class="mini-box-title">Threads та Instagram</div>
+                  <ul>
+                    <li>Публікуйте 1–2 пости на день у різний час, щоб намацати пік активності вашої ЦА.</li>
+                    <li>Щодня залишайте 10–15 змістовних коментарів у чужих тредах за вашими чи суміжними темами.</li>
+                    <li>Швидко відповідайте на коментарі під своїми постами уточнювальним питанням, щоб гілка жила довше.</li>
+                    <li>Регулярно перевіряйте приховані запити повідомлень, щоб не втрачати гарячі звернення.</li>
+                  </ul>
+                </div>
+                <div class="mini-box">
+                  <div class="mini-box-title">LinkedIn</div>
+                  <ul>
+                    <li>Дисципліна — головний козир, який дає фору над більшістю конкурентів.</li>
+                    <li>Перші 2–3 тижні більше коментуйте чужі профільні пости, ніж пишіть свої — так вас починають помічати потрібні люди.</li>
+                    <li>Щодня потроху розширюйте мережу контактів, пишіть коментарі та стабільно публікуйте тексти кілька разів на тиждень.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="forest-callout">
+                <strong>Делегування або навчання:</strong> у пакетах ведення LinkedIn чи Threads я беру постинг і цільовий коментинг на себе, а на розборі детально показую, як вести цю рутину самостійно.
+              </div>
+            </div>
+          </article>
+
+          <!-- Крок 8 -->
+          <article class="step-card" id="step-8">
+            <div class="step-head">
+              <span class="step-badge">Крок 8 з 8</span>
+            </div>
+            <h3 class="step-title">Лідогенерація за ICP та вихід на клієнтів</h3>
+            <div class="step-body">
+              <p>
+                Найсильніший результат дає поєднання вхідного потоку з контенту та активного виходу на цільових клієнтів. Не варто сидіти й просто чекати, поки вас знайдуть самі.
+              </p>
+              <ul class="step-list">
+                <li><strong>Пошук за ICP та запитами:</strong> знаходьте релевантних людей за ключовими словами, тегами, тематичними гілками та професійними профілями, плюс будуйте нетворкінг і колаборації.</li>
+                <li><strong>Головне правило LinkedIn та аутричу:</strong> ніколи не продавайте в першому повідомленні. Запит на контакт і миттєвий пітч «в лоб» вбивають довіру та створюють ризик обмежень акаунта.</li>
+                <li><strong>Безпечний темп і фокус на людині:</strong> на нових акаунтах LinkedIn тримайте ліміт до 20–25 запитів на день і пишіть людям <em>про них та їхній проєкт</em>, а не суху презентацію про себе.</li>
+                <li><strong>Аналітика переписок:</strong> відстежуйте відсоток відповідей та конверсію в закриті угоди, щоб підкручувати скрипти.</li>
+              </ul>
+              <div class="forest-callout">
+                <strong>Як ми можемо впровадити це разом:</strong> у мене є готовий формат <em>Пробного тижня (3 600 грн)</em> або комплексне ведення, де я сама збираю ліди за ICP, прописую скрипти під різні майданчики, займаюся пошуком клієнтів і на практиці показую вам, як усе працює.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="guide-cta-box sans">
+          <div class="guide-cta-text">
+            <h3>Хочете впровадити цю систему під ваш проєкт?</h3>
+            <p>
+              Ви можете зібрати комфортний формат співпраці у калькуляторі (від початкового розбору за 2 000 грн чи пробного тижня до повного ведення) або написати мені напряму в Telegram, щоб обговорити вашу задачу.
+            </p>
+          </div>
+          <div class="guide-cta-actions">
+            <button type="button" class="cta-primary" onclick="switchTab('calc')">
+              Перейти до калькулятора →
+            </button>
+            <a
+              href="https://t.me/anastaslyk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-secondary"
+            >
+              Написати в Telegram
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -1124,6 +1697,21 @@
       const card = btn.closest('.faq-card');
       const isOpen = card.classList.toggle('open');
       btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function switchTab(tab) {
+      const isGuide = tab === 'guide';
+      document.getElementById('calcView').style.display = isGuide ? 'none' : 'grid';
+      document.getElementById('guideView').classList.toggle('active', isGuide);
+      document.getElementById('tabBtnCalc').classList.toggle('active', !isGuide);
+      document.getElementById('tabBtnGuide').classList.toggle('active', isGuide);
+    }
+
+    function scrollToStep(stepId) {
+      const el = document.getElementById(stepId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     document.addEventListener('keydown', (e) => {
