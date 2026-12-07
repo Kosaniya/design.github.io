@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тексти для 3 спеціалістів</title>
+  <style>
+    :root {
+      --bg-page: #f7f4ef;
+      --card-bg: #ffffff;
+      --soft-tint: #faf8f5;
+      --border: #e7e1d8;
+      --text-main: #1d1b18;
+      --text-muted: #666058;
+      --accent: #b85d38;
+      --accent-dark: #964626;
+      --accent-soft: #fdf0ea;
+      --forest: #245643;
+      --forest-soft: #eaf4ef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(160deg, #f9f6f1 0%, #f2ece3 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 72px;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #d4b6a6;
+      background: #fffdfb;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(29, 27, 24, 0.07);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-head {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(29, 27, 24, 0.03);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #f0cfc0;
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .copy-btn {
+      background: var(--soft-tint);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .copy-btn.copied {
+      background: var(--forest-soft);
+      border-color: #cce3d7;
+      color: var(--forest);
+    }
+
+    .text-body {
+      font-size: 14.5px;
+      color: var(--text-main);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: var(--text-main);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Тексти для 3 спеціалістів</h1>
+      <p>Перемикайте вкладки та натискайте «Копіювати» біля потрібного тексту.</p>
+    </header>
+
+    <nav class="tabs" id="tabsBar">
+      <button type="button" class="tab-btn active" data-target="marketer">
+        <span>anastasiiaoutreach — МАРКЕТОЛОГ</span>
+        <span class="badge">11</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="smm">
+        <span>softframes.ana — операційний смм менеджер</span>
+        <span class="badge">9</span>
+      </button>
+      <button type="button" class="tab-btn" data-target="sales">
+        <span>anastasly — сейлз</span>
+        <span class="badge">15</span>
+      </button>
+    </nav>
+
+    <!-- 1. МАРКЕТОЛОГ -->
+    <section class="panel active" id="panel-marketer">
+      <div class="panel-head">
+        <div class="panel-title">anastasiiaoutreach — МАРКЕТОЛОГ</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #1</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Я маркетолог, вибудовую пошук і залучення клієнтів для бізнесу через пакування, ключові слова та маркетингові інструменти. Підказую, як налаштувати профіль, дописи і сторіс, щоб потрібна аудиторія сама знаходила вас і залишала заявки. Маю формат індивідуального розбору профілю під вашу задачу з моїм безкоштовним сапортом для впровадження. До речі, хто хоче спершу розібратися самостійно — напишіть у дірект, скину безкоштовну інструкцію якраз про запуск пошуку клієнтів.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #2</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Я маркетолог, допомагаю експертам і бізнесам вибудовувати пошук та залучення цільових клієнтів через правильне пакування, ключові слова та маркетингові інструменти. Налаштовую профіль, дописи і сторіс так, щоб потрібна аудиторія сама знаходила вас і приходила з готовим запитом на покупку.
+Можу зробити для вас індивідуальний розбір профілю під вашу задачу: покажу, як посилити пакування саме для пошуку клієнтів, дам конкретні рекомендації та залишуся на безкоштовному сапорті, щоб допомогти все впровадити. Яка у вас ніша і яких клієнтів зараз шукаєте?</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #3</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Я маркетолог, вибудовую експертам отримувати клієнтів через стабільний контент, стратегії, пакування профілю. А також налаштовую активний пошук клієнтів для стабільного росту аудиторії, клієнтів, отримування заявки та продажів. А щоб зекономити ваш час, роблю персоналізовані фабрики контенту та калькулятори вартості послуг для вашого бізнесу без додаткової оплати за хостинг, тощо.
+Поки що беру проєкти за символічним прайсом, тож зараз найкращий час попрацювати разом.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #4</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Я маркетолог-стратег, і за останній час провела вже дві консультації для експертів. Розповідала, де саме шукати клієнтів із США та Європи, як правильно з ними комунікувати й закривати заперечення, а також як налаштувати залучення так, щоб люди приходили не лише з активного пошуку, а й самі знаходили вас через контент і правильно упакований профіль. 🇺🇸📈 Кому теж актуально?</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #5</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Я маркетолог-стратег, провела вже дві консультації для експертів по виходу на ринок США та Європи 🇺🇸📈 Розібрали, де шукати там клієнтів, як правильно вести комунікацію й закривати заперечення, і як зробити так, щоб заявки йшли не тільки з холодного пошуку, а й через контент та сильне пакування профілю. Кому теж цікаво?</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #6</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Допомагаю просувати послуги в Threads, LinkedIn, Email та Instagram без зайвої води.
+Можу провести розбір акаунту й ніші, зроблю зрозуміле пакування профілю, пропишу стратегію і налаштую пошук клієнтів на потік.
+Відкриваю кілька місць на ПРОБНИЙ тиждень за 1000 грн для тих, хто хоче спробувати новий підхід.
+Або на експрес-консультацію, де розкажу, що зробити на сторінці, щоб клієнти приходили напряму. Якщо відгукується, буду рада поспілкуватися</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #7</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Я маркетолог-стратег, зараз активно поповнюю портфоліо і візьму кількох експертів на індивідуальну консультацію або менторство. Допоможу вибудувати систему пошуку й залучення клієнтів із США та Європи: налаштуємо пакування профілю та контент так, щоб цільова аудиторія сама вас знаходила, а також розберемо правильну комунікацію і закриття заперечень, щоб переводити діалоги в оплати. Кому підказати деталі?</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #8</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Я маркетолог. Допомагаю експертам отримувати стабільні заявки та продажі через пакування профілю, стратегію й активний пошук клієнтів. Щоб зекономити ваш час, створюю персональні фабрики контенту та калькулятори вартості послуг без витрат на хостинг.
+Зараз беру проєкти за символічним прайсом, пишіть, щоб обговорити співпрацю</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #9</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Я маркетолог, вибудовую пошук і залучення клієнтів через пакування, ключові слова та маркетингові інструменти. Налаштовую профіль, дописи і сторіс так, щоб цільова аудиторія сама знаходила вас і залишала заявки. Маю індивідуальний розбір під вашу задачу з моїм безкоштовним сапортом для впровадження.
+Хто хоче спершу розібратися сам, у мене є безкоштовна інструкція про запуск пошуку клієнтів, заглядайте в дірект.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #10</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Я маркетолог, допомагаю з пошуком і залученням клієнтів через пакування, ключові слова та маркетинг. Маю розбір під вашу задачу з безкоштовним сапортом. Якщо хочете спершу глянути кроки самі, є безкоштовна інструкція про запуск пошуку клієнтів, маякніть у дірект.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #11</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Вмію знаходити цільових клієнтів із різних майданчиків: працюю з Threads, LinkedIn, Email та Instagram.
+Покращую візуал, роблю пакування профілю, розбираю акаунт і нішу та будую стратегію, яка приводить реальних покупців.
+Шукаю ще кілька бізнесів на ПРОБНИЙ тиждень за 1000 грн, щоб показати перші результати в дії.
+Також можна прийти на експрес-консультацію, де розповім, що саме підкрутити на сторінці, щоб клієнти йшли напряму. Хто готовий, ставте + під постом.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ОПЕРАЦІЙНИЙ СММ МЕНЕДЖЕР -->
+    <section class="panel" id="panel-smm">
+      <div class="panel-head">
+        <div class="panel-title">softframes.ana — операційний смм менеджер</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #1</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Доброго дня! Я SMM-менеджер, допомагаю бізнесам налагодити пошук і залучення клієнтів через стратегію та сильне пакування профілю. Вибудовую позиціонування й структуру акаунту так, щоб аудиторія легко знаходила вас, прогрівалася і переходила в продажі. Проводжу індивідуальний аудит сторінки під ваш запит із безкоштовним супроводом на етапі правок. Хто хоче протестувати перші кроки сам — маякніть у приват, маю безкоштовний міні-гайд якраз про підготовку профілю до пошуку клієнтів.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #2</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Доброго дня! Я SMM-менеджер, допомагаю експертам і бізнесам організувати стабільний пошук та залучення цільових клієнтів через SMM-стратегію і грамотне пакування профілю. Вибудовую позиціонування та структуру акаунту так, щоб цільова аудиторія легко знаходила вас, прогрівалася і переходила в реальні продажі.
+Проводжу індивідуальний аудит акаунту під ваш запит: підсвічу точки росту для пошуку клієнтів, дам чіткі рекомендації з пакування і залишуся на безкоштовному супроводі, щоб допомогти все впровадити. Надішліть посилання на профіль, подивлюся, як можна підсилити потік заявок.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #3</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Я операційний смм менеджер, допомагаю бізнесам та експертам масштабувати бізнес, залучати клієнтів і продавати без таргета.
+
+Вибудовую позиціонування та структуру акаунту, щоб клієнти легко вас знаходили, прогрівалися й купували. Проводжу індивідуальні аудити під запит із безкоштовним супроводом.
+🎁Для самостійного старту дарую міні-гайд із підготовки профілю до пошуку клієнтів.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #4</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Привіт! Допомагаю експертам і брендам оформити сторінку, продумати стратегію та налагодити пошук клієнтів і партнерів. Веду проєкти через LinkedIn, Threads, Instagram та Email. Пропоную як гнучкі пробні стартові пакети, так і детальний розбір профілю з моїм сапортом для самостійного просування✨</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #5</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Привіт! Допомагаю експертам і брендам оформити сторінку, продумати стратегію та налагодити пошук клієнтів і партнерів. Веду проєкти через LinkedIn, Threads, Instagram та Email. Пропоную як гнучкі пробні стартові пакети, так і детальний розбір профілю з моїм сапортом для самостійного просування✨</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #6</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Я якраз веду Threads і LinkedIn своїм клієнтам, і найкраще тут працює система: чіткі рубрики, живий контент, влучні профільні коментарі у цільових гілках та точкова лідогенерація, з чим я власне і допомагаю. До речі, якщо хочете розібратися в цьому без повної передачі ведення, у мене є формат розбору профілю з моїм супроводом, де ми все розкладаємо по поличках під ваші задачі.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #7</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Створюю візуал, готую профіль, будую стратегію та займаюся активним пошуком клієнтів і партнерів під бізнес-задачі. Працюю з каналами LinkedIn, Threads, Instagram та Email. Є пробні стартові пакети з моїм супроводом або розбір сторінки із сапортом для самостійної роботи❤️‍🔥</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #8</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Вітаю! Допомагаю брендам, майстрам та експертам масштабуватися через вибудовування чіткої маркетингової стратегії та системний пошук клієнтів.
+А щоб бренд викликав довіру у партнерів, я також підсилюю його присутність регулярним та експертним контентом на ключових майданчиках.
+Якщо відкугується, для старту є пробні пакети. Буду рада спілкуванню)</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #9</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">ривіт! Я допомагаю бізнесам та експертам масштабувати проєкти, залучати клієнтів і робити продажі.
+Налаштовую позиціонування та структуру сторінки, ще проводжу індивідуальні аудити під запит із безкоштовним супроводом.
+🎁 Для самостійного старту дарую міні-гайд із підготовки профілю до пошуку клієнтів. Якщо відгукується, можу збросити, раптом знайдете щось корисне для себе. Буду рада спілкуванню!☺️✨</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. СЕЙЛЗ -->
+    <section class="panel" id="panel-sales">
+      <div class="panel-head">
+        <div class="panel-title">anastasly — сейлз</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #1</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Привіт! Я спеціаліст із лідогенерації, допомагаю бізнесам шукати і залучати цільових клієнтів на різних майданчиках без бюджету на рекламу. Вибудовую систему виходу на вашу аудиторію, пишу влучні офери для перших повідомлень і переводжу діалоги в заявки. Можу провести безкоштовну консультацію з пошуку клієнтів під вашу задачу з подальшою підтримкою в чаті. А хто хоче спершу перевірити свій профіль перед стартом — пишіть у дірект, поділюся безкоштовним чеклістом про вихід на клієнтів.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #2</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Привіт! Я спеціаліст із лідогенерації та продажів, допомагаю бізнесам і експертам шукати та залучати цільових клієнтів на різних майданчиках без витрат на рекламу. Вибудовую систему виходу на вашу аудиторію, пишу влучні офери для перших повідомлень і переводжу зацікавлених людей у заявки.
+Можу провести для вас безкоштовну індивідуальну консультацію з пошуку клієнтів: подивимося ваше поточне пакування і майданчики, складемо план залучення аудиторії під ваш запит, а далі я залишуся на зв’язку для безкоштовної підтримки. Підкажіть, для якого проєкту зараз потрібен потік клієнтів?</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #3</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">При замовлені будь якого дизайну сторіс, допису, презентації, каруселі - від мене розбір профілю та рекомендації щодо позиціонування та пошуку клієнтів просто так💝 Сподіваюся комусь це буде цікаво, прайс майже як чашка кави🫶</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #4</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Допоможу упакувати ваш блог так, щоб він приводив клієнтів. Проведу глибокий розбір сторінки та дам покроковий план просування. Легкий старт за ціною однієї кави</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #5</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Допомагаю бізнесам налагодити потік клієнтів без складних схем та зайвого шуму. Проведу розбір твого профілю і підкажу, як посилити позиціонування за дуже демократичним прайсом для першого кроку</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #6</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Шукаю проєкт на ведення та пошук клієнтів у LinkedIn, Instagram і Threads без таргета. Чіткі стратегії, оформлення, контент та залучення заявок. Є чіткий план, як стабільно рости в аудиторії, заявках і продажах та збільшувати виручку.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #7</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Передайте мені LinkedIn, Instagram і Threads без таргета. Чіткі стратегії, оформлення, пошук клієнтів на майданчиках і системний ріст. Дам чіткий план, як стабільно рости в аудиторії, заявках і продажах та збільшувати виручку.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #8</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">явках і продажах та збільшувати виручку.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #9</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Працюю з LinkedIn, Instagram і Threads на результат без таргета. Чіткі стратегії, оформлення профілів та активний пошук клієнтів на майданчиках. Будуємо чіткий план, як стабільно рости в аудиторії, заявках і продажах та збільшувати виручку.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #10</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">LinkedIn, Instagram і Threads в одній системі просування без таргета. Пошук клієнтів на майданчиках, чіткі стратегії та якісне оформлення. Чіткий план, як стабільно рости в аудиторії, заявках і продажах та збільшувати виручку.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #11</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Шукаю SMM-проєкт на повне ведення Instagram за 8500 грн.
+Можу взяти на себе абсолютно весь контентний процес: від стратегії та контент-плану до дизайну, монтажу Reels і постингу.
+Є досвід, кейси та портфоліо</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #12</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">8500 грн — і ви можете делегувати мені весь Instagram.
+Стратегія, аналіз конкурентів, контент-план, рубрики, тексти, дизайн каруселей, Stories, сценарії та монтаж Reels, постинг.
+Не потрібно шукати окремо дизайнера, монтажера та копірайтера.
+Я беру на себе комплексну роботу зі сторінкою.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #13</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Шукаю один проєкт на співпрацю. За деталями та кейсами пишіть у дірект
+Веду тредс за 5000/місяць</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #14</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Можу взяти на комплексне ведення одразу дві платформи — Instagram та Threads.
+13 500/місяць
+В Instagram працюю над стратегією, контентом, Reels, каруселями, сторіз, текстами, публікаціями та аналітикою.
+У Threads — над контентною стратегією, темами, написанням дописів, залученням аудиторії та регулярним веденням.
+Зйомка й таргет не входять.
+За деталями та прикладами робіт пишіть мені в особисті.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="num">Текст #15</span>
+            <button type="button" class="copy-btn">Копіювати</button>
+          </div>
+          <div class="text-body">Якщо ви хочете не просто бути присутніми в соціальних мережах, а регулярно працювати з контентом на двох платформах, можу взяти це на себе.
+Instagram — 8 500 грн/місяць. Threads — 5 000 грн/місяць.
+У комплексну роботу входять стратегії, контент-планування, написання текстів, створення контенту, оформлення, публікації та аналіз результатів відповідно до особливостей кожної платформи.
+Зйомка та таргетована реклама не входять.</div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Скопійовано</div>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll("#tabsBar .tab-btn");
+      const panels = {
+        marketer: document.getElementById("panel-marketer"),
+        smm: document.getElementById("panel-smm"),
+        sales: document.getElementById("panel-sales")
+      };
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 1600);
+      }
+
+      function copyToClipboard(text, callback) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(callback).catch(function () {
+            fallbackCopy(text, callback);
+          });
+        } else {
+          fallbackCopy(text, callback);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {}
+        document.body.removeChild(area);
+        callback();
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-target");
+          tabButtons.forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          Object.keys(panels).forEach(function (key) {
+            panels[key].classList.toggle("active", key === target);
+          });
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const card = btn.closest(".card");
+          const bodyEl = card ? card.querySelector(".text-body") : null;
+          if (!bodyEl) return;
+          const text = bodyEl.innerText || bodyEl.textContent || "";
+
+          copyToClipboard(text, function () {
+            const originalText = btn.textContent;
+            btn.textContent = "Скопійовано ✓";
+            btn.classList.add("copied");
+            showToast("Текст скопійовано");
+            setTimeout(function () {
+              btn.textContent = originalText;
+              btn.classList.remove("copied");
+            }, 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
