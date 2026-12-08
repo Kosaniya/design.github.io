@@ -930,10 +930,10 @@
         <div class="left-col">
           <section class="box">
             <div class="box-title">Стратегія, просування та пошук клієнтів</div>
-            <div class="box-sub sans">Знижка 20% при виборі 3–5 послуг • Повний комплекс (усі 6) — 12 000 грн</div>
+            <div class="box-sub sans">Знижка 20% при виборі 3–6 послуг • Повний комплекс (усі 7) — 12 000 грн</div>
 
             <div class="rule-banner sans" id="packageHint">
-              Оберіть <strong>3–5 послуг</strong> у цьому блоці для знижки <strong>−20%</strong> або всі <strong>6 послуг</strong> за <strong>12 000 грн</strong> (замість 18 500 грн).
+              Оберіть <strong>3–6 послуг</strong> у цьому блоці для знижки <strong>−20%</strong> або всі <strong>7 послуг</strong> за <strong>12 000 грн</strong> (замість 25 500 грн).
             </div>
 
             <div class="items sans">
@@ -968,6 +968,17 @@
                   </div>
                 </div>
                 <div class="item-price">1 000 грн</div>
+              </label>
+
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" class="main-chk" data-id="instagram" data-name="Ведення інстаграму (на місяць)" data-price="7000" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Ведення інстаграму</div>
+                    <div class="item-desc">На місяць зі стратегією, контентом, постами та щоденними сторіс</div>
+                  </div>
+                </div>
+                <div class="item-price">7 000 грн</div>
               </label>
 
               <label class="item">
@@ -1064,6 +1075,17 @@
                 </div>
                 <div class="item-price">3 600 грн</div>
               </label>
+
+              <label class="item">
+                <div class="item-left">
+                  <input type="checkbox" id="chk-design-week" data-name="Тиждень дизайну (21 сторіс, 5 постів, 2 каруселі та стратегія)" data-price="3000" onchange="recalc()" />
+                  <div>
+                    <div class="item-name">Тиждень дизайну</div>
+                    <div class="item-desc">Якщо вам не потрібне місячне ведення, але потрібен контент: ви отримуєте 21 сторіс, 5 постів, 2 каруселі та стратегію — усе за 3 000 гривень.</div>
+                  </div>
+                </div>
+                <div class="item-price">3 000 грн</div>
+              </label>
             </div>
           </section>
         </div>
@@ -1129,6 +1151,19 @@
               <div>
                 <div class="link-tile-title">Зв'язатися зі мною</div>
                 <div class="link-tile-sub">ТГ: https://t.me/anastaslyk</div>
+              </div>
+              <span class="link-tile-arrow">→</span>
+            </a>
+
+            <a
+              href="https://kosaniya.github.io/design.github.io/marathon.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-tile"
+            >
+              <div>
+                <div class="link-tile-title">Спробувати самостійно купити курс</div>
+                <div class="link-tile-sub">https://kosaniya.github.io/design.github.io/marathon.html</div>
               </div>
               <span class="link-tile-arrow">→</span>
             </a>
@@ -1396,6 +1431,14 @@
             >
               Написати в Telegram
             </a>
+            <a
+              href="https://kosaniya.github.io/design.github.io/marathon.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-secondary"
+            >
+              Спробувати самостійно купити курс
+            </a>
           </div>
         </div>
       </section>
@@ -1578,6 +1621,10 @@
       const trialChecked = trialEl.checked;
       trialEl.closest('.item').classList.toggle('checked', trialChecked);
 
+      const designWeekEl = document.getElementById('chk-design-week');
+      const designWeekChecked = designWeekEl.checked;
+      designWeekEl.closest('.item').classList.toggle('checked', designWeekChecked);
+
       const storiesCost = state.stories === 0 ? 0 : state.stories * (state.stories >= 5 ? 50 : 100);
       const postsCost = state.posts === 0 ? 0 : state.posts * (state.posts >= 5 ? 100 : 150);
 
@@ -1588,7 +1635,7 @@
 
       const hasVisual = packChecked || state.stories > 0 || state.posts > 0;
       const visualRaw = (packChecked ? 1500 : 0) + storiesCost + postsCost;
-      const trialRaw = trialChecked ? 3600 : 0;
+      const trialRaw = (trialChecked ? 3600 : 0) + (designWeekChecked ? 3000 : 0);
 
       const priceRozbir = document.getElementById('price-rozbir');
       if (hasVisual) {
@@ -1598,6 +1645,7 @@
       }
 
       const checkboxes = Array.from(document.querySelectorAll('.main-chk'));
+      const totalMainServices = checkboxes.length;
       let mainCount = 0;
       let mainRaw = 0;
       let mainEffective = 0;
@@ -1630,14 +1678,17 @@
       if (trialChecked) {
         previewLines.push(`<div class="sel-row"><span>Пробний тиждень</span><strong>${fmt(3600)}</strong></div>`);
       }
+      if (designWeekChecked) {
+        previewLines.push(`<div class="sel-row"><span>Тиждень дизайну (21 сторіс, 5 постів, 2 каруселі та стратегія)</span><strong>${fmt(3000)}</strong></div>`);
+      }
 
       let mainFinal = mainEffective;
       let pkgMsg = '';
 
-      if (mainCount === 6) {
+      if (mainCount === totalMainServices) {
         mainFinal = 12000;
-        pkgMsg = 'Повний комплекс (6 послуг) — 12 000 грн (знижка 6 500 грн від 18 500 грн).';
-      } else if (mainCount >= 3 && mainCount <= 5) {
+        pkgMsg = `Повний комплекс (${totalMainServices} послуг) — 12 000 грн (знижка ${fmt(Math.max(0, mainEffective - 12000))} від ${fmt(mainEffective)}).`;
+      } else if (mainCount >= 3 && mainCount < totalMainServices) {
         mainFinal = Math.round(mainEffective * 0.8);
         pkgMsg = `Знижка −20% за пакет із ${mainCount} послуг.`;
       }
@@ -1647,7 +1698,8 @@
       const saved = Math.max(0, rawTotal - finalTotal);
 
       const visualCount = (packChecked ? 1 : 0) + (state.stories > 0 ? 1 : 0) + (state.posts > 0 ? 1 : 0);
-      const totalSelected = mainCount + visualCount + (trialChecked ? 1 : 0);
+      const trialCount = (trialChecked ? 1 : 0) + (designWeekChecked ? 1 : 0);
+      const totalSelected = mainCount + visualCount + trialCount;
 
       document.getElementById('selectedCount').textContent = totalSelected + ' обрано';
       document.getElementById('selectedList').innerHTML = previewLines.length
