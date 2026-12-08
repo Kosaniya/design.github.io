@@ -141,6 +141,48 @@
       transform: translateY(-1px);
     }
 
+    .btn-outline-dark {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.16s ease;
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-outline-light {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.16s ease;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
     /* SECTIONS */
     .section {
       margin-bottom: 34px;
@@ -537,6 +579,38 @@
       font-weight: 600;
     }
 
+    /* BOTTOM CTA */
+    .bottom-cta {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bottom-cta-text h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .bottom-cta-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .bottom-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
     /* FULLSCREEN LIGHTBOX MODAL */
     .modal {
       display: none;
@@ -635,6 +709,7 @@
 
       <div class="hero-actions">
         <a href="#cases" class="btn-gold">Подивитися кейси ↓</a>
+        <a href="https://t.me/anastaslyk" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">Зв’язатися в ТГ</a>
       </div>
     </header>
 
@@ -856,7 +931,7 @@
       </div>
     </section>
 
-    <!-- 05. ДОСВІД В INSTAGRAM ТА 13+ НІШАХ (ВСІ ВІЗУАЛИ І КНОПКИ ТУТ) -->
+    <!-- 05. ДОСВІД В INSTAGRAM ТА 13+ НІШАХ -->
     <section class="section" id="niches">
       <div class="section-tag">05 • Практичний досвід</div>
       <h2 class="section-title">Досвід ведення Instagram, візуальної упаковки та стратегій у 13+ нішах</h2>
@@ -917,11 +992,11 @@
             </div>
           </div>
 
-          <div class="thumb-card" onclick="openModal('Fashion', 'Візуальне оформлення у ніші Fashion')">
-            <img data-base="Fashion" alt="Візуали у ніші Fashion" />
+          <div class="thumb-card" onclick="openModal('Fashion', 'Ведення у ніші Fashion: сторіс, рілси та каруселі')">
+            <img data-base="Fashion" alt="Ведення у ніші Fashion: сторіс, рілси та каруселі" />
             <div>
               <div class="thumb-tag">Fashion</div>
-              <div class="thumb-title">Обкладинки та візуал для фешн-контенту</div>
+              <div class="thumb-title">Постійне ведення у ніші Fashion: сторіс, рілси та каруселі</div>
               <span class="thumb-btn">Переглянути візуал</span>
             </div>
           </div>
@@ -958,15 +1033,6 @@
             <div>
               <div class="thumb-tag">Парфумерія</div>
               <div class="thumb-title">Візуал та брендбук для парфумерного бренду</div>
-              <span class="thumb-btn">Переглянути візуал</span>
-            </div>
-          </div>
-
-          <div class="thumb-card" onclick="openModal('T_NightStocker', 'Гра Night Stocker у Steam та Threads')">
-            <img data-base="T_NightStocker" alt="Обкладинка гри Night Stocker" />
-            <div>
-              <div class="thumb-tag">Night Stocker</div>
-              <div class="thumb-title">Обкладинка та просування гри Night Stocker</div>
               <span class="thumb-btn">Переглянути візуал</span>
             </div>
           </div>
@@ -1035,6 +1101,18 @@
           <div class="case-row"><strong>Завдання:</strong> Залучити зацікавлених користувачів на демо-дзвінки для unlockexxpertise.online та знайти американських виконавців для музичної маркетингової агенції.</div>
           <div class="case-row"><strong>Що зробила:</strong> Вела Threads та LinkedIn під задачі проєктів, вибудовувала цільові дотики, контент і пряму комунікацію з релевантною аудиторією та артистами зі США.</div>
           <div class="case-outcome">Результат: Залучення зацікавлених людей на демо-дзвінки для unlockexxpertise.online та вихід на американських виконавців для музичної агенції.</div>
+        </div>
+      </div>
+
+      <!-- НИЖНІ КНОПКИ -->
+      <div class="bottom-cta">
+        <div class="bottom-cta-text">
+          <h3>Готові почати або підібрати формат під вашу задачу?</h3>
+          <p>Напишіть у Telegram або перейдіть до розрахунку вартості послуг.</p>
+        </div>
+        <div class="bottom-cta-actions">
+          <a href="https://t.me/anastaslyk" target="_blank" rel="noopener noreferrer" class="btn-gold">Зв’язатися в ТГ</a>
+          <a href="https://kosaniya.github.io/design.github.io/" target="_blank" rel="noopener noreferrer" class="btn-outline-light">Переглянути послуги та розрахувати вартість</a>
         </div>
       </div>
     </section>
