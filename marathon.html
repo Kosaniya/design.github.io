@@ -186,6 +186,7 @@
     /* SECTIONS */
     .section {
       margin-bottom: 34px;
+      scroll-margin-top: 24px;
     }
 
     .section-tag {
@@ -709,6 +710,7 @@
 
       <div class="hero-actions">
         <a href="#cases" class="btn-gold">Подивитися кейси ↓</a>
+        <a href="#niches" class="btn-outline-dark">Ніші та формати роботи ↓</a>
         <a href="https://t.me/anastaslyk" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">Зв’язатися в ТГ</a>
       </div>
     </header>
@@ -1170,6 +1172,15 @@
       if (e.key === "Escape" && modal.classList.contains("open")) {
         closeModal();
       }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener("click", function () {
+        const targetId = this.getAttribute("href");
+        if (targetId && targetId.length > 1 && history.replaceState) {
+          history.replaceState(null, "", targetId);
+        }
+      });
     });
   </script>
 </body>
