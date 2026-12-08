@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Проекты и Задачи ✨</title>
+  <title>Задачи и Партнёры ✨</title>
   <style>
     :root {
       --bg-top: #f7f3ff;
@@ -46,7 +46,7 @@
     }
 
     .wrap {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
     }
 
@@ -251,12 +251,6 @@
       flex-wrap: wrap;
     }
 
-    .filter-pills {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
     .pill {
       padding: 7px 13px;
       border-radius: 999px;
@@ -281,51 +275,12 @@
       box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
     }
 
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
-    }
-
-    .project-card {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(139, 92, 246, 0.55);
-    }
-
-    .project-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .project-name {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .project-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .status-select, .form-input, .form-select, .form-textarea {
+    .form-input, .form-select, .form-textarea {
       width: 100%;
       padding: 9px 12px;
       border-radius: 12px;
       border: 1px solid rgba(139, 92, 246, 0.25);
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       color: var(--text-main);
       font-family: inherit;
       font-size: 13.5px;
@@ -333,166 +288,58 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .status-select {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .form-input:focus, .form-select:focus, .form-textarea:focus, .status-select:focus {
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
       border-color: var(--violet-2);
       box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
     }
 
-    .tags-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .tag-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.14);
-      color: var(--violet-deep);
+    .inline-input, .inline-select {
+      padding: 5px 8px;
+      border-radius: 9px;
       border: 1px solid rgba(139, 92, 246, 0.22);
-    }
-
-    .tag-remove-btn {
-      border: none;
-      background: transparent;
-      color: var(--violet-deep);
-      font-weight: 800;
-      font-size: 12px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0 2px;
-    }
-
-    .tag-remove-btn:hover {
-      color: #b91c1c;
-    }
-
-    .quick-tag-form {
-      display: flex;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .quick-tag-input {
-      flex: 1;
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(139, 92, 246, 0.22);
-      background: rgba(255, 255, 255, 0.78);
-      font-size: 12px;
+      background: rgba(255, 255, 255, 0.86);
       color: var(--text-main);
-      outline: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      width: 100%;
     }
 
-    .quick-tag-input:focus {
+    .inline-input:focus, .inline-select:focus {
+      outline: none;
       border-color: var(--violet-2);
     }
 
-    .progress-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .progress-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.14);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #a855f7, #6d28d9);
-      transition: width 0.25s ease;
-    }
-
-    .project-tasks-preview {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      border-top: 1px solid rgba(139, 92, 246, 0.13);
-      padding-top: 10px;
-    }
-
-    .mini-task {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      padding: 6px 9px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.58);
-    }
-
-    .mini-task.done span.t-title {
-      text-decoration: line-through;
-      opacity: 0.6;
-    }
-
-    .mini-task-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .mini-task-left input[type="checkbox"] {
-      accent-color: var(--violet-2);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .t-title {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .t-title:hover {
-      color: var(--violet-deep);
-      text-decoration: underline;
-    }
-
-    .t-badge {
+    /* Compact selects in line table */
+    .compact-select {
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-main);
+      font-family: inherit;
       font-size: 11px;
-      color: var(--violet-deep);
       font-weight: 700;
-      white-space: nowrap;
+      width: 100%;
+      max-width: 100%;
+      cursor: pointer;
     }
 
-    .card-footer-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 4px;
+    .compact-select:focus {
+      outline: none;
+      border-color: var(--violet-2);
+    }
+
+    .compact-date {
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      width: 100%;
     }
 
     /* Tasks Section */
@@ -547,7 +394,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      min-height: 280px;
+      min-height: 290px;
       transition: background 0.16s ease, border-color 0.16s ease;
     }
 
@@ -572,8 +419,8 @@
     }
 
     .kanban-card {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 14px;
       padding: 12px;
       display: flex;
@@ -618,13 +465,23 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(139, 92, 246, 0.13);
+      background: rgba(139, 92, 246, 0.14);
       color: var(--violet-deep);
+    }
+
+    .meta-pill.tag-pill {
+      background: rgba(168, 85, 247, 0.18);
+      color: #4c1d95;
     }
 
     .meta-pill.partner {
       background: rgba(16, 185, 129, 0.14);
       color: var(--emerald-text);
+    }
+
+    .meta-pill.internal {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber-text);
     }
 
     .kanban-card-foot {
@@ -640,7 +497,7 @@
       padding: 4px 8px;
       border-radius: 9px;
       border: 1px solid rgba(139, 92, 246, 0.22);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text-main);
       font-size: 11px;
       font-weight: 700;
@@ -741,7 +598,7 @@
       text-decoration: line-through;
     }
 
-    .cal-ev-project {
+    .cal-ev-meta {
       font-size: 10px;
       font-weight: 800;
       color: var(--violet-deep);
@@ -759,6 +616,194 @@
       overflow: hidden;
     }
 
+    /* Line Table View with compact dropdowns and wide task text */
+    .line-box {
+      padding: 20px;
+    }
+
+    .line-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .line-header-row {
+      display: grid;
+      grid-template-columns: 26px minmax(260px, 1fr) 104px 126px 104px 104px 28px;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .line-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .line-row {
+      display: grid;
+      grid-template-columns: 26px minmax(260px, 1fr) 104px 126px 104px 104px 28px;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      transition: all 0.15s ease;
+    }
+
+    .line-row:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+
+    .line-row.done {
+      opacity: 0.68;
+    }
+
+    .line-row.done .line-task-text {
+      text-decoration: line-through;
+    }
+
+    .line-chk {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--violet-2);
+      cursor: pointer;
+    }
+
+    .line-task-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .line-task-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .line-task-cell:hover .line-task-text {
+      color: var(--violet-deep);
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .del-btn:hover {
+      background: rgba(239, 68, 68, 0.12);
+      color: #b91c1c;
+    }
+
+    /* Partners Section */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .partner-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .partner-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .partner-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .partner-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .partner-count-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      color: var(--violet-deep);
+      white-space: nowrap;
+    }
+
+    .partner-count-pill.zero {
+      background: rgba(101, 87, 133, 0.12);
+      color: var(--text-muted);
+    }
+
+    .partner-tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid rgba(139, 92, 246, 0.13);
+      padding-top: 10px;
+    }
+
+    .partner-task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.62);
+      cursor: pointer;
+    }
+
+    .partner-task-item:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .partner-task-item.done span.pt-title {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .pt-title {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Task Detail Reader/Editor */
     .task-read-box {
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(139, 92, 246, 0.2);
@@ -797,137 +842,6 @@
       color: var(--violet-deep);
     }
 
-    /* Line Table View */
-    .line-box {
-      padding: 20px;
-    }
-
-    .line-filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-
-    .line-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .line-row {
-      display: grid;
-      grid-template-columns: 30px 126px minmax(180px, 1.8fr) minmax(145px, 1fr) minmax(145px, 1fr) 132px 34px;
-      gap: 8px;
-      align-items: center;
-      padding: 10px 14px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      transition: all 0.15s ease;
-    }
-
-    .line-row:hover {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(139, 92, 246, 0.4);
-    }
-
-    .line-row.done {
-      opacity: 0.68;
-    }
-
-    .line-row.done .t-title {
-      text-decoration: line-through;
-    }
-
-    .line-chk {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--violet-2);
-      cursor: pointer;
-    }
-
-    .inline-input, .inline-select {
-      padding: 6px 9px;
-      border-radius: 10px;
-      border: 1px solid rgba(139, 92, 246, 0.2);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      width: 100%;
-    }
-
-    .inline-input:focus, .inline-select:focus {
-      outline: none;
-      border-color: var(--violet-2);
-    }
-
-    .del-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 15px;
-      cursor: pointer;
-      border-radius: 8px;
-      width: 28px;
-      height: 28px;
-    }
-
-    .del-btn:hover {
-      background: rgba(239, 68, 68, 0.12);
-      color: #b91c1c;
-    }
-
-    /* Partners Section */
-    .partners-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .partner-card {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .partner-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .partner-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .partner-note {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .partner-count-pill {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.14);
-      color: var(--violet-deep);
-      white-space: nowrap;
-    }
-
-    .partner-count-pill.zero {
-      background: rgba(101, 87, 133, 0.12);
-      color: var(--text-muted);
-    }
-
     /* Fixed Floating Modals */
     .modal-backdrop {
       position: fixed;
@@ -954,7 +868,7 @@
     .modal-card {
       position: relative;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: rgba(250, 246, 255, 0.96);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
@@ -994,7 +908,7 @@
       color: var(--text-muted);
     }
 
-    .tag-input-row {
+    .tag-row {
       display: flex;
       gap: 8px;
       align-items: center;
@@ -1011,7 +925,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px dashed rgba(124, 58, 237, 0.4);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--violet-deep);
       font-size: 11.5px;
       font-weight: 700;
@@ -1037,12 +951,15 @@
       font-size: 14px;
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1040px) {
       .kanban-grid {
         grid-template-columns: repeat(2, minmax(220px, 1fr));
       }
+      .line-header-row {
+        display: none;
+      }
       .line-row {
-        grid-template-columns: 28px 1fr 1fr;
+        grid-template-columns: 24px 1fr 1fr;
       }
     }
 
@@ -1070,24 +987,19 @@
   <div class="wrap">
     <header class="glass-card top-header">
       <div>
-        <h1>Проекты и Задачи ✨</h1>
-        <p>Управление проектами, тегами, партнёрами и задачами в форматах Канбан, Календарь и Таблица</p>
+        <h1>Задачи и Партнёры ✨</h1>
+        <p>Задачи с тегами и привязкой к партнёрам/спикерам или внутренними задачами • Канбан, Календарь и Таблица</p>
       </div>
       <div class="header-actions">
         <button type="button" class="liquid-btn btn-sm" onclick="openTaskModal()">+ Новая задача</button>
-        <button type="button" class="liquid-btn btn-sm" onclick="openProjectModal()">+ Новый проект</button>
-        <button type="button" class="liquid-btn-soft btn-sm" onclick="openPartnerModal()">+ Партнёр</button>
+        <button type="button" class="liquid-btn-soft btn-sm" onclick="openPartnerModal()">+ Партнёр / спикер</button>
         <button type="button" class="liquid-btn-soft btn-sm" onclick="exportData()">JSON</button>
         <button type="button" class="liquid-btn-soft btn-sm" onclick="resetDemo()">Сбросить</button>
       </div>
     </header>
 
     <nav class="main-tabs">
-      <button type="button" class="main-tab liquid-btn active" id="mainTabProjects" onclick="switchMainTab('projects')">
-        <span>Проекты</span>
-        <span class="chip-count" id="projectsCountChip">0</span>
-      </button>
-      <button type="button" class="main-tab" id="mainTabTasks" onclick="switchMainTab('tasks')">
+      <button type="button" class="main-tab liquid-btn active" id="mainTabTasks" onclick="switchMainTab('tasks')">
         <span>Задачи</span>
         <span class="chip-count" id="tasksCountChip">0</span>
       </button>
@@ -1097,23 +1009,8 @@
       </button>
     </nav>
 
-    <!-- ВКЛАДКА 1: ПРОЕКТЫ -->
-    <section class="view-section active" id="viewProjects">
-      <div class="glass-card toolbar">
-        <div class="filter-pills" id="statusFilterPills"></div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-          <select class="inline-select" id="projectTagFilter" style="width: auto; min-width: 165px;" onchange="renderProjects()">
-            <option value="ALL">Все теги</option>
-          </select>
-          <input type="text" class="form-input" id="projectSearch" style="max-width: 240px;" placeholder="Поиск проекта или тега..." oninput="renderProjects()" />
-        </div>
-      </div>
-
-      <div class="projects-grid" id="projectsGrid"></div>
-    </section>
-
-    <!-- ВКЛАДКА 2: ЗАДАЧИ (Канбан / Календарь / Таблица) -->
-    <section class="view-section" id="viewTasks">
+    <!-- ВКЛАДКА 1: ЗАДАЧИ (Канбан / Календарь / Таблица) -->
+    <section class="view-section active" id="viewTasks">
       <div class="glass-card tasks-top">
         <div class="tasks-subtabs">
           <button type="button" class="liquid-btn btn-sm" id="subTabKanban" onclick="switchTaskMode('kanban')">
@@ -1148,104 +1045,56 @@
         <div class="cal-grid" id="calendarGrid"></div>
       </div>
 
-      <!-- Режим 3: Таблица / Список в линию -->
+      <!-- Режим 3: Таблица в линию с компактными селектами и широким полем задачи -->
       <div class="glass-card line-box" id="lineModeBox" style="display: none;">
         <div class="line-filters">
-          <button type="button" class="pill active" id="scopeAllPill" onclick="setLineScope('all')">Все задачи в линию</button>
+          <button type="button" class="pill active" id="scopeAllPill" onclick="setLineScope('all')">Все задачи</button>
           <button type="button" class="pill" id="scopeMonthPill" onclick="setLineScope('month')">За выбранный месяц</button>
 
-          <select class="inline-select" id="lineProjectFilter" style="max-width: 195px;" onchange="renderLineTasks()">
-            <option value="ALL">Все проекты</option>
+          <select class="inline-select" id="lineTagFilter" style="width: auto; min-width: 140px;" onchange="renderLineTasks()">
+            <option value="ALL">Все теги</option>
           </select>
 
-          <select class="inline-select" id="linePartnerFilter" style="max-width: 195px;" onchange="renderLineTasks()">
-            <option value="ALL">Все партнёры</option>
+          <select class="inline-select" id="linePartnerFilter" style="width: auto; min-width: 170px;" onchange="renderLineTasks()">
+            <option value="ALL">Все / Внутр. задачи</option>
           </select>
 
-          <select class="inline-select" id="lineStatusFilter" style="max-width: 165px;" onchange="renderLineTasks()">
+          <select class="inline-select" id="lineStatusFilter" style="width: auto; min-width: 145px;" onchange="renderLineTasks()">
             <option value="ALL">Все статусы</option>
           </select>
 
           <button type="button" class="liquid-btn btn-sm" style="margin-left: auto;" onclick="openTaskModal()">+ Добавить задачу</button>
         </div>
 
+        <div class="line-header-row">
+          <div></div>
+          <div>Задача</div>
+          <div>Тег</div>
+          <div>Партнёр / тип</div>
+          <div>Дата</div>
+          <div>Статус</div>
+          <div></div>
+        </div>
+
         <div class="line-list" id="lineTasksList"></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: ПАРТНЁРЫ -->
+    <!-- ВКЛАДКА 2: ПАРТНЁРЫ -->
     <section class="view-section" id="viewPartners">
       <div class="glass-card toolbar">
         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-          <label class="field-label" for="partnerEmptyFilter" style="font-size: 13px;">Отображение партнёров:</label>
+          <label class="field-label" for="partnerEmptyFilter" style="font-size: 13px;">Фильтр партнёров:</label>
           <select class="inline-select" id="partnerEmptyFilter" style="width: auto; min-width: 245px;" onchange="renderPartners()">
-            <option value="ALL">Все партнёры</option>
-            <option value="WITH_TASKS">Только с задачами</option>
+            <option value="ALL">Показывать всех партнёров</option>
             <option value="HIDE_EMPTY">Скрыть партнёров без задач</option>
           </select>
         </div>
-        <button type="button" class="liquid-btn btn-sm" onclick="openPartnerModal()">+ Добавить партнёра</button>
+        <button type="button" class="liquid-btn btn-sm" onclick="openPartnerModal()">+ Добавить партнёра / спикера</button>
       </div>
 
       <div class="partners-grid" id="partnersGrid"></div>
     </section>
-  </div>
-
-  <!-- МОДАЛКА: СОЗДАНИЕ / РЕДАКТИРОВАНИЕ ПРОЕКТА -->
-  <div class="modal-backdrop" id="projectModalBackdrop" onclick="if(event.target.id==='projectModalBackdrop')closeProjectModal()">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="projectModalTitle">Новый проект</h3>
-        <button type="button" class="liquid-btn-soft btn-sm" onclick="closeProjectModal()">✕</button>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">Название проекта</label>
-        <input type="text" class="form-input" id="pNameInput" placeholder="Например: FuckUp Nights & CinnaMom's" />
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">Направление / описание</label>
-        <input type="text" class="form-input" id="pNicheInput" placeholder="Например: Ивенты, спецпроекты и партнёрства" />
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">Статус проекта</label>
-        <select class="form-select" id="pStatusInput"></select>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">Теги проекта (добавляются вручную)</label>
-        <div class="tag-input-row">
-          <input
-            type="text"
-            class="form-input"
-            id="pNewTagInput"
-            placeholder="Введите тег и нажмите Добавить..."
-            onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftTag();}"
-          />
-          <button type="button" class="liquid-btn-soft btn-sm" style="flex-shrink: 0;" onclick="addDraftTag()">Добавить</button>
-        </div>
-        <div class="tags-wrap" id="pDraftTagsList" style="margin-top: 6px;"></div>
-        <div class="preset-tags">
-          <button type="button" class="preset-tag-btn" onclick="quickAddDraftTag('Видео')">+ Видео</button>
-          <button type="button" class="preset-tag-btn" onclick="quickAddDraftTag('Карусель')">+ Карусель</button>
-          <button type="button" class="preset-tag-btn" onclick="quickAddDraftTag('Креатив')">+ Креатив</button>
-          <button type="button" class="preset-tag-btn" onclick="quickAddDraftTag('Комьюнити')">+ Комьюнити</button>
-          <button type="button" class="preset-tag-btn" onclick="quickAddDraftTag('Ивенты')">+ Ивенты</button>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">Заметки по проекту</label>
-        <textarea class="form-textarea" id="pNotesInput" rows="3" placeholder="Детали, референсы, договорённости..."></textarea>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="liquid-btn-soft btn-sm" onclick="closeProjectModal()">Отмена</button>
-        <button type="button" class="liquid-btn btn-sm" onclick="saveProject()">Сохранить</button>
-      </div>
-    </div>
   </div>
 
   <!-- МОДАЛКА: НОВАЯ ЗАДАЧА -->
@@ -1257,18 +1106,22 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label">Проект</label>
-        <select class="form-select" id="tProjectSelect"></select>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">Партнёр (опционально)</label>
+        <label class="field-label">Партнёр / спикер или внутренняя задача</label>
         <select class="form-select" id="tPartnerSelect"></select>
       </div>
 
       <div class="field-group">
-        <label class="field-label">Статус / Колонка канбана</label>
-        <select class="form-select" id="tStatusSelect"></select>
+        <label class="field-label">Тег задачи (выберите или введите свой)</label>
+        <div class="tag-row">
+          <select class="form-select" id="tTagSelect" style="max-width: 175px;"></select>
+          <input
+            type="text"
+            class="form-input"
+            id="tCustomTagInput"
+            placeholder="Свой тег (например: Рилс, Спикеры)..."
+          />
+        </div>
+        <div class="preset-tags" id="tPresetTagsBar"></div>
       </div>
 
       <div class="field-group">
@@ -1277,8 +1130,18 @@
       </div>
 
       <div class="field-group">
+        <label class="field-label">Статус / Колонка канбана</label>
+        <select class="form-select" id="tStatusSelect"></select>
+      </div>
+
+      <div class="field-group">
         <label class="field-label">Текст задачи / сценарий</label>
         <textarea class="form-textarea" id="tTitleInput" rows="4" placeholder="Опишите задачу, сценарий или детали..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Заметки (опционально)</label>
+        <textarea class="form-textarea" id="tNotesInput" rows="2" placeholder="Ссылки, референсы, акценты..."></textarea>
       </div>
 
       <div class="modal-footer">
@@ -1299,12 +1162,12 @@
       <div id="taskReadModeBlock" style="display: flex; flex-direction: column; gap: 12px;">
         <div class="task-meta-grid">
           <div class="task-meta-item">
-            <div class="task-meta-label">Проект</div>
-            <div class="task-meta-val" id="detailProjectLabel">—</div>
+            <div class="task-meta-label">Партнёр / тип</div>
+            <div class="task-meta-val" id="detailPartnerLabel">—</div>
           </div>
           <div class="task-meta-item">
-            <div class="task-meta-label">Партнёр</div>
-            <div class="task-meta-val" id="detailPartnerLabel">—</div>
+            <div class="task-meta-label">Тег</div>
+            <div class="task-meta-val" id="detailTagLabel">—</div>
           </div>
           <div class="task-meta-item">
             <div class="task-meta-label">Статус / Колонка</div>
@@ -1329,13 +1192,21 @@
 
       <div id="taskEditModeBlock" style="display: none; flex-direction: column; gap: 12px;">
         <div class="field-group">
-          <label class="field-label">Проект</label>
-          <select class="form-select" id="editTaskProjectSelect"></select>
+          <label class="field-label">Партнёр / спикер или внутренняя задача</label>
+          <select class="form-select" id="editTaskPartnerSelect"></select>
         </div>
 
         <div class="field-group">
-          <label class="field-label">Партнёр</label>
-          <select class="form-select" id="editTaskPartnerSelect"></select>
+          <label class="field-label">Тег задачи (выберите или введите свой)</label>
+          <div class="tag-row">
+            <select class="form-select" id="editTaskTagSelect" style="max-width: 175px;"></select>
+            <input
+              type="text"
+              class="form-input"
+              id="editTaskCustomTagInput"
+              placeholder="Новый или свой тег..."
+            />
+          </div>
         </div>
 
         <div class="field-group">
@@ -1370,47 +1241,49 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: НОВЫЙ ПАРТНЁР -->
+  <!-- МОДАЛКА: НОВЫЙ ПАРТНЁР / СПИКЕР -->
   <div class="modal-backdrop" id="partnerModalBackdrop" onclick="if(event.target.id==='partnerModalBackdrop')closePartnerModal()">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Новый партнёр</h3>
+        <h3>Новый партнёр / спикер</h3>
         <button type="button" class="liquid-btn-soft btn-sm" onclick="closePartnerModal()">✕</button>
       </div>
 
       <div class="field-group">
-        <label class="field-label">Название партнёра</label>
-        <input type="text" class="form-input" id="partnerNameInput" placeholder="Например: Новый партнёр" />
+        <label class="field-label">Название партнёра или имя спикера</label>
+        <input type="text" class="form-input" id="partnerNameInput" placeholder="Например: SOF или Анна Иванова" />
       </div>
 
       <div class="field-group">
-        <label class="field-label">Комментарий / формат сотрудничества</label>
-        <input type="text" class="form-input" id="partnerNoteInput" placeholder="Например: Колаборация, перки, медиапартнёрство" />
+        <label class="field-label">Роль / формат сотрудничества</label>
+        <input type="text" class="form-input" id="partnerNoteInput" placeholder="Например: Спикер, кофейный партнёр, комьюнити" />
       </div>
 
       <div class="modal-footer">
         <button type="button" class="liquid-btn-soft btn-sm" onclick="closePartnerModal()">Отмена</button>
-        <button type="button" class="liquid-btn btn-sm" onclick="savePartner()">Сохранить партнёра</button>
+        <button type="button" class="liquid-btn btn-sm" onclick="savePartner()">Сохранить</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'projects_and_tasks_glass_ru_v1';
-
-    const PROJECT_STATUSES = [
-      'Новый',
-      'В работе',
-      'На согласовании',
-      'Постоянный',
-      'Пауза'
-    ];
+    const STORAGE_KEY = 'tasks_and_partners_glass_ru_v2';
+    const INTERNAL_VALUE = 'INTERNAL';
 
     const TASK_STATUSES = [
       'К выполнению',
       'В работе',
       'На проверке',
       'Готово'
+    ];
+
+    const DEFAULT_TAGS = [
+      'Видео',
+      'Дизайн',
+      'Креатив',
+      'Текст',
+      'Пост',
+      'Рассылка'
     ];
 
     const INITIAL_PARTNERS = [
@@ -1451,109 +1324,90 @@
       const partners = INITIAL_PARTNERS.map((name, idx) => ({
         id: 'partner_' + (idx + 1),
         name,
-        note: 'Партнёр проекта / комьюнити'
+        note: 'Партнёр / спикер'
       }));
 
       const pByName = {};
       partners.forEach(p => { pByName[p.name] = p.id; });
 
-      const projects = [
-        {
-          id: 'proj_1',
-          name: 'Годовой контент и спикеры',
-          niche: 'Итоговые ролики, отметки спикеров и команда',
-          status: 'В работе',
-          tags: ['Видео', 'Спикеры', 'Ивенты'],
-          notes: 'Собрать лучшие кадры со спикерами за год для взаимных отметок.'
-        },
-        {
-          id: 'proj_2',
-          name: 'Ивенты, розыгрыш и комьюнити-перки',
-          niche: 'Волонтёры, билеты, фотозоны, мерч и партнёрские бонусы',
-          status: 'В работе',
-          tags: ['Креатив', 'Розыгрыш', 'Комьюнити'],
-          notes: 'Координация активностей с партнёрами и механик с токенами.'
-        },
-        {
-          id: 'proj_3',
-          name: 'Карусели и спецпроекты с кофе',
-          niche: 'Визуальные серии для CinnaMom’s и подарочных бутылок',
-          status: 'На согласовании',
-          tags: ['Карусель', 'Дизайн', 'Кофе'],
-          notes: 'Подготовить карусели с акцентом на вкус ночи и бесплатный кофе.'
-        }
-      ];
-
       const tasks = [
         {
           id: 'task_1',
-          projectId: 'proj_1',
           partnerId: pByName['SPEAKERS HUB.BG'] || '',
+          tag: 'Видео',
           date: todayISO(),
           status: 'В работе',
-          title: 'видео со всеми спикерами за год( чтоб все спикеры поотмечали нас)'
+          title: 'видео со всеми спикерами за год (чтоб все спикеры поотмечали нас)',
+          notes: ''
         },
         {
           id: 'task_2',
-          projectId: 'proj_2',
           partnerId: pByName['JobTiger'] || '',
+          tag: 'Креатив',
           date: shiftDateISO(1),
           status: 'К выполнению',
-          title: 'креатив ищем волонтеров'
+          title: 'креатив ищем волонтеров',
+          notes: ''
         },
         {
           id: 'task_3',
-          projectId: 'proj_2',
           partnerId: pByName["CinnaMom's"] || '',
+          tag: 'Креатив',
           date: shiftDateISO(2),
           status: 'В работе',
-          title: 'креатив розыгрыш годовые билеты ( Giveaway: Ника на переднем плане рассказывает условия, на заднем плане кот путается в гирлянде, во время видео отображаются пошагово шаги какие нужны дублируясь в тексте. Подпишись факап Найтс синамонс Тегни друга, Сделай репост )'
+          title: 'креатив розыгрыш годовые билеты (Giveaway: Ника на переднем плане рассказывает условия, на заднем плане кот путается в гирлянде, во время видео отображаются пошагово шаги какие нужны дублируясь в тексте. Подпишись факап Найтс синамонс. Тегни друга, Сделай репост)',
+          notes: ''
         },
         {
           id: 'task_4',
-          projectId: 'proj_2',
-          partnerId: pByName['Rooftop 59'] || '',
+          partnerId: INTERNAL_VALUE,
+          tag: 'Дизайн',
           date: shiftDateISO(3),
           status: 'На проверке',
-          title: 'посмотреть фотосозоны ивенты и мерч'
+          title: 'посмотреть фотозоны, ивенты и мерч',
+          notes: ''
         },
         {
           id: 'task_5',
-          projectId: 'proj_3',
           partnerId: pByName["CinnaMom's"] || '',
+          tag: 'Пост',
           date: shiftDateISO(4),
           status: 'К выполнению',
-          title: 'сделать карусельку с синамонами о том какая вкусная была ночь'
+          title: 'сделать карусельку с синамонами о том какая вкусная была ночь',
+          notes: ''
         },
         {
           id: 'task_6',
-          projectId: 'proj_3',
           partnerId: pByName["CinnaMom's"] || '',
+          tag: 'Пост',
           date: shiftDateISO(5),
           status: 'К выполнению',
-          title: 'сделать карусельку с бутылками про то как они понравились всем (приходится забирайте свой бесплатный кофе и первые 10 человек котрые придут могут заьрать и бутылку в подарок)'
+          title: 'сделать карусельку с бутылками про то как они понравились всем (приходите забирайте свой бесплатный кофе и первые 10 человек которые придут могут забрать и бутылку в подарок)',
+          notes: ''
         },
         {
           id: 'task_7',
-          projectId: 'proj_2',
           partnerId: pByName['Pop the Cork'] || '',
+          tag: 'Креатив',
           date: shiftDateISO(6),
           status: 'На проверке',
-          title: 'комьюнити перкс инста ватсапт слайд обмен токена на кофе приносите токены и меняйте на кофе в синамонс 15% на поп зе корк квадратаня ватсап и под пост инста'
+          title: 'комьюнити перкс инста ватсап слайд обмен токена на кофе приносите токены и меняйте на кофе в синамонс 15% на поп зе корк квадратная ватсап и под пост инста',
+          notes: ''
         }
       ];
 
-      return { projects, tasks, partners };
+      return {
+        tasks,
+        partners,
+        customTags: []
+      };
     }
 
     let appData = loadData();
-    let activeStatusFilter = 'ALL';
     let taskViewMode = 'kanban';
     let lineScope = 'all';
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
-    let editingProjectId = null;
-    let draftProjectTags = [];
     let draggedTaskId = null;
     let activeDetailTaskId = null;
     let isEditingTaskDetail = false;
@@ -1563,13 +1417,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (
-            parsed &&
-            Array.isArray(parsed.projects) &&
-            Array.isArray(parsed.tasks) &&
-            Array.isArray(parsed.partners)
-          ) {
-            return parsed;
+          if (parsed && Array.isArray(parsed.tasks) && Array.isArray(parsed.partners)) {
+            return {
+              tasks: parsed.tasks,
+              partners: parsed.partners,
+              customTags: Array.isArray(parsed.customTags) ? parsed.customTags : []
+            };
           }
         }
       } catch (e) {}
@@ -1593,25 +1446,46 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `projects-and-tasks-${todayISO()}.json`;
+      a.download = `tasks-and-partners-${todayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function getProjectById(id) {
-      return appData.projects.find(p => p.id === id) || null;
+    function getAllTags() {
+      const fromTasks = appData.tasks.map(t => (t.tag || '').trim()).filter(Boolean);
+      const merged = [...DEFAULT_TAGS, ...(appData.customTags || []), ...fromTasks];
+      return Array.from(new Set(merged));
     }
 
-    function getPartnerById(id) {
-      return appData.partners.find(p => p.id === id) || null;
+    function registerTagIfNew(tagValue) {
+      const clean = (tagValue || '').trim();
+      if (!clean) return 'Креатив';
+      const existsInDefault = DEFAULT_TAGS.some(t => t.toLowerCase() === clean.toLowerCase());
+      const existsInCustom = (appData.customTags || []).some(t => t.toLowerCase() === clean.toLowerCase());
+      if (!existsInDefault && !existsInCustom) {
+        appData.customTags = appData.customTags || [];
+        appData.customTags.push(clean);
+      }
+      return clean;
     }
 
+    function getPartnerLabel(partnerId) {
+      if (!partnerId || partnerId === INTERNAL_VALUE) {
+        return 'Внутр. задача';
+      }
+      const pt = appData.partners.find(p => p.id === partnerId);
+      return pt ? pt.name : 'Внутр. задача';
+    }
+
+    function isInternalTask(partnerId) {
+      return !partnerId || partnerId === INTERNAL_VALUE;
+    }
+
+    /* TABS & NAVIGATION */
     function switchMainTab(tab) {
-      document.getElementById('viewProjects').classList.toggle('active', tab === 'projects');
       document.getElementById('viewTasks').classList.toggle('active', tab === 'tasks');
       document.getElementById('viewPartners').classList.toggle('active', tab === 'partners');
 
-      document.getElementById('mainTabProjects').className = tab === 'projects' ? 'main-tab liquid-btn active' : 'main-tab';
       document.getElementById('mainTabTasks').className = tab === 'tasks' ? 'main-tab liquid-btn active' : 'main-tab';
       document.getElementById('mainTabPartners').className = tab === 'partners' ? 'main-tab liquid-btn active' : 'main-tab';
 
@@ -1658,298 +1532,38 @@
       renderTasksView();
     }
 
-    /* PROJECTS & TAGS */
-    function renderStatusPills() {
-      const container = document.getElementById('statusFilterPills');
-      const statuses = ['ALL', ...PROJECT_STATUSES];
-      container.innerHTML = statuses.map(st => {
-        const label = st === 'ALL' ? 'Все проекты' : st;
-        const active = activeStatusFilter === st ? 'active' : '';
-        return `<button type="button" class="pill ${active}" onclick="selectStatusFilter('${st.replace(/'/g, "\\'")}')">${label}</button>`;
-      }).join('');
-    }
-
-    function selectStatusFilter(st) {
-      activeStatusFilter = st;
-      renderStatusPills();
-      renderProjects();
-    }
-
-    function populateProjectTagFilter() {
-      const sel = document.getElementById('projectTagFilter');
-      const prev = sel.value || 'ALL';
-      const allTags = Array.from(new Set(
-        appData.projects.flatMap(p => Array.isArray(p.tags) ? p.tags : [])
-      )).sort((a, b) => a.localeCompare(b, 'ru'));
-
-      sel.innerHTML = `<option value="ALL">Все теги</option>` +
-        allTags.map(tag => `<option value="${escapeHtml(tag)}">${escapeHtml(tag)}</option>`).join('');
-      sel.value = allTags.includes(prev) ? prev : 'ALL';
-    }
-
-    function renderProjects() {
-      populateProjectTagFilter();
-      const q = (document.getElementById('projectSearch')?.value || '').trim().toLowerCase();
-      const selectedTag = document.getElementById('projectTagFilter')?.value || 'ALL';
-      const grid = document.getElementById('projectsGrid');
-
-      document.getElementById('projectsCountChip').textContent = appData.projects.length;
-      document.getElementById('tasksCountChip').textContent = appData.tasks.length;
-      document.getElementById('partnersCountChip').textContent = appData.partners.length;
-
-      const filtered = appData.projects.filter(p => {
-        const matchesStatus = activeStatusFilter === 'ALL' || p.status === activeStatusFilter;
-        const pTags = Array.isArray(p.tags) ? p.tags : [];
-        const matchesTag = selectedTag === 'ALL' || pTags.includes(selectedTag);
-        const hay = `${p.name} ${p.niche || ''} ${pTags.join(' ')}`.toLowerCase();
-        const matchesQuery = !q || hay.includes(q);
-        return matchesStatus && matchesTag && matchesQuery;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="glass-card empty-state" style="grid-column: 1 / -1;">Проекты не найдены. Нажмите «+ Новый проект», чтобы создать проект.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => {
-        const pTasks = appData.tasks.filter(t => t.projectId === p.id);
-        const doneCount = pTasks.filter(t => t.status === 'Готово').length;
-        const pct = pTasks.length ? Math.round((doneCount / pTasks.length) * 100) : 0;
-
-        const statusOptions = PROJECT_STATUSES.map(st =>
-          `<option value="${st}" ${p.status === st ? 'selected' : ''}>${st}</option>`
-        ).join('');
-
-        const tagsHtml = (p.tags || []).map(tag => `
-          <span class="tag-chip">
-            <span>#${escapeHtml(tag)}</span>
-            <button type="button" class="tag-remove-btn" title="Удалить тег" onclick="removeProjectTag('${p.id}', '${escapeHtml(tag).replace(/'/g, "\\'")}')">×</button>
-          </span>
-        `).join('');
-
-        const tasksHtml = pTasks.length
-          ? pTasks.slice(0, 4).map(t => {
-              const isDone = t.status === 'Готово';
-              const partner = getPartnerById(t.partnerId);
-              return `
-                <div class="mini-task ${isDone ? 'done' : ''}">
-                  <div class="mini-task-left">
-                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTaskCompleted('${t.id}')" />
-                    <span class="t-title" onclick="openTaskDetailModal('${t.id}')" title="Открыть задачу для чтения">${escapeHtml(t.title)}</span>
-                  </div>
-                  <span class="t-badge" onclick="openTaskDetailModal('${t.id}')" style="cursor:pointer;">${escapeHtml(partner ? partner.name : t.status)}</span>
-                </div>
-              `;
-            }).join('')
-          : `<div style="font-size:12px;color:var(--text-muted);">Задач пока нет</div>`;
-
-        return `
-          <article class="glass-card project-card">
-            <div class="project-top">
-              <div>
-                <div class="project-name">${escapeHtml(p.name)}</div>
-                <div class="project-meta">${escapeHtml(p.niche || 'Без описания')}</div>
-              </div>
-              <select class="status-select" onchange="updateProjectStatus('${p.id}', this.value)">
-                ${statusOptions}
-              </select>
-            </div>
-
-            <div class="tags-wrap">
-              ${tagsHtml || '<span style="font-size:12px;color:var(--text-muted);">Теги не заданы</span>'}
-            </div>
-
-            <div class="quick-tag-form">
-              <input
-                type="text"
-                class="quick-tag-input"
-                id="quickTag_${p.id}"
-                placeholder="Новый тег для проекта..."
-                onkeydown="if(event.key==='Enter'){event.preventDefault();addTagToProject('${p.id}');}"
-              />
-              <button type="button" class="liquid-btn-soft btn-sm" style="padding: 6px 10px;" onclick="addTagToProject('${p.id}')">+ Тег</button>
-            </div>
-
-            ${p.notes ? `<div style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(p.notes)}</div>` : ''}
-
-            <div class="progress-wrap">
-              <div class="progress-meta">
-                <span>Готово: ${doneCount}/${pTasks.length}</span>
-                <span>${pct}%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width:${pct}%"></div>
-              </div>
-            </div>
-
-            <div class="project-tasks-preview">${tasksHtml}</div>
-
-            <div class="card-footer-actions">
-              <button type="button" class="liquid-btn btn-sm" style="flex:1;justify-content:center;" onclick="openTaskModal('${p.id}')">+ Задача</button>
-              <button type="button" class="liquid-btn-soft btn-sm" onclick="openProjectModal('${p.id}')">Изменить</button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function updateProjectStatus(projectId, newStatus) {
-      const p = getProjectById(projectId);
-      if (p) {
-        p.status = newStatus;
-        saveData();
-      }
-    }
-
-    function addTagToProject(projectId) {
-      const input = document.getElementById('quickTag_' + projectId);
-      if (!input) return;
-      const rawTag = input.value.trim().replace(/^#+/, '');
-      if (!rawTag) return;
-
-      const p = getProjectById(projectId);
-      if (!p) return;
-      p.tags = Array.isArray(p.tags) ? p.tags : [];
-      if (!p.tags.some(t => t.toLowerCase() === rawTag.toLowerCase())) {
-        p.tags.push(rawTag);
-        saveData();
-      }
-      input.value = '';
-      renderProjects();
-    }
-
-    function removeProjectTag(projectId, tagToRemove) {
-      const p = getProjectById(projectId);
-      if (!p || !Array.isArray(p.tags)) return;
-      p.tags = p.tags.filter(t => t !== tagToRemove);
-      saveData();
-      renderProjects();
-    }
-
-    /* PROJECT MODAL */
-    function openProjectModal(projectId = null) {
-      editingProjectId = projectId;
-      const statusSel = document.getElementById('pStatusInput');
-      statusSel.innerHTML = PROJECT_STATUSES.map(st => `<option value="${st}">${st}</option>`).join('');
-
-      if (projectId) {
-        const p = getProjectById(projectId);
-        document.getElementById('projectModalTitle').textContent = 'Редактировать проект';
-        document.getElementById('pNameInput').value = p.name || '';
-        document.getElementById('pNicheInput').value = p.niche || '';
-        statusSel.value = p.status || PROJECT_STATUSES[0];
-        document.getElementById('pNotesInput').value = p.notes || '';
-        draftProjectTags = Array.isArray(p.tags) ? [...p.tags] : [];
-      } else {
-        document.getElementById('projectModalTitle').textContent = 'Новый проект';
-        document.getElementById('pNameInput').value = '';
-        document.getElementById('pNicheInput').value = '';
-        statusSel.value = PROJECT_STATUSES[0];
-        document.getElementById('pNotesInput').value = '';
-        draftProjectTags = [];
-      }
-
-      document.getElementById('pNewTagInput').value = '';
-      renderDraftTags();
-      document.getElementById('projectModalBackdrop').classList.add('open');
-    }
-
-    function closeProjectModal() {
-      document.getElementById('projectModalBackdrop').classList.remove('open');
-      editingProjectId = null;
-      draftProjectTags = [];
-    }
-
-    function renderDraftTags() {
-      const container = document.getElementById('pDraftTagsList');
-      container.innerHTML = draftProjectTags.length
-        ? draftProjectTags.map(tag => `
-            <span class="tag-chip">
-              <span>#${escapeHtml(tag)}</span>
-              <button type="button" class="tag-remove-btn" onclick="removeDraftTag('${escapeHtml(tag).replace(/'/g, "\\'")}')">×</button>
-            </span>
-          `).join('')
-        : `<span style="font-size:12px;color:var(--text-muted);">Пока нет тегов</span>`;
-    }
-
-    function addDraftTag() {
-      const input = document.getElementById('pNewTagInput');
-      const clean = input.value.trim().replace(/^#+/, '');
-      if (!clean) return;
-      if (!draftProjectTags.some(t => t.toLowerCase() === clean.toLowerCase())) {
-        draftProjectTags.push(clean);
-        renderDraftTags();
-      }
-      input.value = '';
-      input.focus();
-    }
-
-    function quickAddDraftTag(tag) {
-      if (!draftProjectTags.some(t => t.toLowerCase() === tag.toLowerCase())) {
-        draftProjectTags.push(tag);
-        renderDraftTags();
-      }
-    }
-
-    function removeDraftTag(tag) {
-      draftProjectTags = draftProjectTags.filter(t => t !== tag);
-      renderDraftTags();
-    }
-
-    function saveProject() {
-      const name = document.getElementById('pNameInput').value.trim();
-      if (!name) {
-        document.getElementById('pNameInput').focus();
-        return;
-      }
-      const niche = document.getElementById('pNicheInput').value.trim();
-      const status = document.getElementById('pStatusInput').value;
-      const notes = document.getElementById('pNotesInput').value.trim();
-
-      if (editingProjectId) {
-        const p = getProjectById(editingProjectId);
-        if (p) {
-          p.name = name;
-          p.niche = niche;
-          p.status = status;
-          p.notes = notes;
-          p.tags = [...draftProjectTags];
-        }
-      } else {
-        appData.projects.unshift({
-          id: 'proj_' + Date.now(),
-          name,
-          niche,
-          status,
-          tags: [...draftProjectTags],
-          notes
-        });
-      }
-
-      saveData();
-      closeProjectModal();
-      renderAll();
-    }
-
-    /* TASK MODAL & ACTIONS */
-    function openTaskModal(preselectProjectId = null, preselectDate = null) {
-      const projSel = document.getElementById('tProjectSelect');
-      projSel.innerHTML = appData.projects.length
-        ? appData.projects.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')
-        : `<option value="">Сначала создайте проект</option>`;
-      if (preselectProjectId) projSel.value = preselectProjectId;
-
+    /* TASK CREATION MODAL */
+    function openTaskModal(preselectPartnerId = null, preselectDate = null) {
       const partnerSel = document.getElementById('tPartnerSelect');
-      partnerSel.innerHTML = `<option value="">Без партнёра</option>` +
+      partnerSel.innerHTML = `<option value="${INTERNAL_VALUE}">Внутренняя задача</option>` +
         appData.partners.map(pt => `<option value="${pt.id}">${escapeHtml(pt.name)}</option>`).join('');
+      partnerSel.value = preselectPartnerId || INTERNAL_VALUE;
+
+      const allTags = getAllTags();
+      const tagSel = document.getElementById('tTagSelect');
+      tagSel.innerHTML = allTags.map(tag => `<option value="${escapeHtml(tag)}">${escapeHtml(tag)}</option>`).join('');
+      tagSel.value = 'Креатив';
+
+      const presetBar = document.getElementById('tPresetTagsBar');
+      presetBar.innerHTML = DEFAULT_TAGS.map(tag =>
+        `<button type="button" class="preset-tag-btn" onclick="selectModalTag('tTagSelect', '${tag}')">${tag}</button>`
+      ).join('');
+
+      document.getElementById('tCustomTagInput').value = '';
 
       const statusSel = document.getElementById('tStatusSelect');
       statusSel.innerHTML = TASK_STATUSES.map(st => `<option value="${st}">${st}</option>`).join('');
 
       document.getElementById('tDateInput').value = preselectDate || todayISO();
       document.getElementById('tTitleInput').value = '';
+      document.getElementById('tNotesInput').value = '';
 
       document.getElementById('taskModalBackdrop').classList.add('open');
+    }
+
+    function selectModalTag(selectId, tag) {
+      const el = document.getElementById(selectId);
+      if (el) el.value = tag;
     }
 
     function closeTaskModal() {
@@ -1957,13 +1571,16 @@
     }
 
     function saveTask() {
-      const projectId = document.getElementById('tProjectSelect').value;
-      const partnerId = document.getElementById('tPartnerSelect').value;
-      const status = document.getElementById('tStatusSelect').value;
-      const date = document.getElementById('tDateInput').value || todayISO();
-      const title = document.getElementById('tTitleInput').value.trim();
+      const partnerId = document.getElementById('tPartnerSelect').value || INTERNAL_VALUE;
+      const customTag = document.getElementById('tCustomTagInput').value.trim();
+      const selectedTag = document.getElementById('tTagSelect').value;
+      const finalTag = registerTagIfNew(customTag || selectedTag);
 
-      if (!projectId) return;
+      const date = document.getElementById('tDateInput').value || todayISO();
+      const status = document.getElementById('tStatusSelect').value || TASK_STATUSES[0];
+      const title = document.getElementById('tTitleInput').value.trim();
+      const notes = document.getElementById('tNotesInput').value.trim();
+
       if (!title) {
         document.getElementById('tTitleInput').focus();
         return;
@@ -1971,12 +1588,12 @@
 
       appData.tasks.push({
         id: 'task_' + Date.now(),
-        projectId,
         partnerId,
-        status,
+        tag: finalTag,
         date,
+        status,
         title,
-        notes: ''
+        notes
       });
 
       saveData();
@@ -2007,12 +1624,9 @@
       const toggleBtn = document.getElementById('toggleTaskEditBtn');
       const saveBtn = document.getElementById('saveTaskDetailBtn');
 
-      const proj = getProjectById(task.projectId);
-      const partner = getPartnerById(task.partnerId);
-
-      document.getElementById('detailProjectLabel').textContent = proj ? proj.name : 'Без проекта';
-      document.getElementById('detailPartnerLabel').textContent = partner ? partner.name : 'Без партнёра';
-      document.getElementById('detailStatusLabel').textContent = task.status || 'К выполнению';
+      document.getElementById('detailPartnerLabel').textContent = getPartnerLabel(task.partnerId);
+      document.getElementById('detailTagLabel').textContent = task.tag || 'Без тега';
+      document.getElementById('detailStatusLabel').textContent = task.status || TASK_STATUSES[0];
       document.getElementById('detailDateLabel').textContent = task.date || '—';
       document.getElementById('detailFullText').textContent = task.title || '';
       document.getElementById('detailNotesText').textContent = task.notes && task.notes.trim()
@@ -2030,16 +1644,23 @@
         toggleBtn.textContent = 'Отменить правку';
         saveBtn.style.display = 'inline-flex';
 
-        const projSel = document.getElementById('editTaskProjectSelect');
-        projSel.innerHTML = appData.projects.map(p =>
-          `<option value="${p.id}" ${task.projectId === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
-        ).join('');
-
         const partnerSel = document.getElementById('editTaskPartnerSelect');
-        partnerSel.innerHTML = `<option value="">Без партнёра</option>` +
+        const currentPartner = isInternalTask(task.partnerId) ? INTERNAL_VALUE : task.partnerId;
+        partnerSel.innerHTML = `<option value="${INTERNAL_VALUE}">Внутренняя задача</option>` +
           appData.partners.map(pt =>
-            `<option value="${pt.id}" ${task.partnerId === pt.id ? 'selected' : ''}>${escapeHtml(pt.name)}</option>`
+            `<option value="${pt.id}" ${currentPartner === pt.id ? 'selected' : ''}>${escapeHtml(pt.name)}</option>`
           ).join('');
+        partnerSel.value = currentPartner;
+
+        const allTags = getAllTags();
+        const tagSel = document.getElementById('editTaskTagSelect');
+        tagSel.innerHTML = allTags.map(tag =>
+          `<option value="${escapeHtml(tag)}" ${task.tag === tag ? 'selected' : ''}>${escapeHtml(tag)}</option>`
+        ).join('');
+        if (allTags.includes(task.tag)) {
+          tagSel.value = task.tag;
+        }
+        document.getElementById('editTaskCustomTagInput').value = '';
 
         const statusSel = document.getElementById('editTaskStatusSelect');
         statusSel.innerHTML = TASK_STATUSES.map(st =>
@@ -2069,8 +1690,11 @@
         return;
       }
 
-      task.projectId = document.getElementById('editTaskProjectSelect').value || task.projectId;
-      task.partnerId = document.getElementById('editTaskPartnerSelect').value || '';
+      const customTag = document.getElementById('editTaskCustomTagInput').value.trim();
+      const selectedTag = document.getElementById('editTaskTagSelect').value;
+      task.tag = registerTagIfNew(customTag || selectedTag);
+
+      task.partnerId = document.getElementById('editTaskPartnerSelect').value || INTERNAL_VALUE;
       task.status = document.getElementById('editTaskStatusSelect').value || TASK_STATUSES[0];
       task.date = document.getElementById('editTaskDateInput').value || todayISO();
       task.title = nextTitle;
@@ -2101,12 +1725,17 @@
     function updateTaskField(taskId, field, value) {
       const t = appData.tasks.find(item => item.id === taskId);
       if (t) {
-        t[field] = value;
+        if (field === 'tag') {
+          t.tag = registerTagIfNew(value);
+        } else {
+          t[field] = value;
+        }
         saveData();
-        renderProjects();
+        renderChips();
         renderPartners();
         if (taskViewMode === 'calendar') renderCalendar();
         if (taskViewMode === 'kanban') renderKanban();
+        if (taskViewMode === 'line') renderLineTasks();
       }
     }
 
@@ -2135,8 +1764,8 @@
         const colTasks = appData.tasks.filter(t => t.status === colStatus);
         const cardsHtml = colTasks.length
           ? colTasks.map(t => {
-              const proj = getProjectById(t.projectId);
-              const partner = getPartnerById(t.partnerId);
+              const partnerName = getPartnerLabel(t.partnerId);
+              const internal = isInternalTask(t.partnerId);
               const statusOpts = TASK_STATUSES.map(st =>
                 `<option value="${st}" ${t.status === st ? 'selected' : ''}>${st}</option>`
               ).join('');
@@ -2148,14 +1777,14 @@
                   ondragstart="handleDragStart('${t.id}', event)"
                   ondragend="handleDragEnd(event)"
                 >
-                  <div class="kanban-card-title" onclick="openTaskDetailModal('${t.id}')" title="Открыть задачу для чтения">${escapeHtml(t.title)}</div>
+                  <div class="kanban-card-title" onclick="openTaskDetailModal('${t.id}')" title="Нажмите, чтобы открыть и прочитать задачу">${escapeHtml(t.title)}</div>
                   <div class="kanban-meta" onclick="openTaskDetailModal('${t.id}')" style="cursor:pointer;">
-                    <span class="meta-pill">${escapeHtml(proj ? proj.name : 'Проект')}</span>
-                    ${partner ? `<span class="meta-pill partner">${escapeHtml(partner.name)}</span>` : ''}
+                    <span class="meta-pill tag-pill">#${escapeHtml(t.tag || 'Без тега')}</span>
+                    <span class="meta-pill ${internal ? 'internal' : 'partner'}">${escapeHtml(partnerName)}</span>
                     <span class="meta-pill">${t.date.slice(5)}</span>
                   </div>
                   <div class="kanban-card-foot">
-                    <select class="kanban-status-select" onchange="updateTaskField('${t.id}', 'status', this.value); renderKanban();">
+                    <select class="kanban-status-select" onchange="updateTaskField('${t.id}', 'status', this.value)">
                       ${statusOpts}
                     </select>
                     <div style="display:flex;gap:4px;">
@@ -2250,11 +1879,10 @@
         const isToday = cell.iso === todayStr ? 'today' : '';
 
         const eventsHtml = dayTasks.map(t => {
-          const proj = getProjectById(t.projectId);
           const isDone = t.status === 'Готово';
           return `
-            <div class="cal-event ${isDone ? 'done' : ''}" onclick="openTaskDetailModal('${t.id}')" title="Открыть задачу для чтения">
-              <span class="cal-ev-project">${escapeHtml(proj ? proj.name : 'Проект')} • ${t.status}</span>
+            <div class="cal-event ${isDone ? 'done' : ''}" onclick="openTaskDetailModal('${t.id}')" title="Нажмите, чтобы открыть и прочитать задачу">
+              <span class="cal-ev-meta">#${escapeHtml(t.tag || 'Задача')} • ${escapeHtml(getPartnerLabel(t.partnerId))}</span>
               <span class="cal-ev-title">${escapeHtml(t.title)}</span>
             </div>
           `;
@@ -2273,17 +1901,21 @@
     }
 
     function populateLineFilters() {
-      const projSel = document.getElementById('lineProjectFilter');
-      const prevProj = projSel.value || 'ALL';
-      projSel.innerHTML = `<option value="ALL">Все проекты</option>` +
-        appData.projects.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
-      projSel.value = appData.projects.some(p => p.id === prevProj) ? prevProj : 'ALL';
+      const tagSel = document.getElementById('lineTagFilter');
+      const prevTag = tagSel.value || 'ALL';
+      const allTags = getAllTags();
+      tagSel.innerHTML = `<option value="ALL">Все теги</option>` +
+        allTags.map(tag => `<option value="${escapeHtml(tag)}">${escapeHtml(tag)}</option>`).join('');
+      tagSel.value = allTags.includes(prevTag) ? prevTag : 'ALL';
 
       const partnerSel = document.getElementById('linePartnerFilter');
       const prevPartner = partnerSel.value || 'ALL';
-      partnerSel.innerHTML = `<option value="ALL">Все партнёры</option>` +
+      partnerSel.innerHTML = `<option value="ALL">Все / Внутр. задачи</option>` +
+        `<option value="${INTERNAL_VALUE}">Только внутр. задачи</option>` +
         appData.partners.map(pt => `<option value="${pt.id}">${escapeHtml(pt.name)}</option>`).join('');
-      partnerSel.value = appData.partners.some(pt => pt.id === prevPartner) ? prevPartner : 'ALL';
+      partnerSel.value = (prevPartner === 'ALL' || prevPartner === INTERNAL_VALUE || appData.partners.some(p => p.id === prevPartner))
+        ? prevPartner
+        : 'ALL';
 
       const statusSel = document.getElementById('lineStatusFilter');
       const prevStatus = statusSel.value || 'ALL';
@@ -2294,7 +1926,7 @@
 
     function renderLineTasks() {
       const listEl = document.getElementById('lineTasksList');
-      const selectedProj = document.getElementById('lineProjectFilter').value;
+      const selectedTag = document.getElementById('lineTagFilter').value;
       const selectedPartner = document.getElementById('linePartnerFilter').value;
       const selectedStatus = document.getElementById('lineStatusFilter').value;
       const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-`;
@@ -2302,8 +1934,11 @@
       const filtered = appData.tasks
         .filter(t => {
           if (lineScope === 'month' && !t.date.startsWith(monthPrefix)) return false;
-          if (selectedProj !== 'ALL' && t.projectId !== selectedProj) return false;
-          if (selectedPartner !== 'ALL' && t.partnerId !== selectedPartner) return false;
+          if (selectedTag !== 'ALL' && t.tag !== selectedTag) return false;
+          if (selectedPartner !== 'ALL') {
+            const currentP = isInternalTask(t.partnerId) ? INTERNAL_VALUE : t.partnerId;
+            if (currentP !== selectedPartner) return false;
+          }
           if (selectedStatus !== 'ALL' && t.status !== selectedStatus) return false;
           return true;
         })
@@ -2314,15 +1949,18 @@
         return;
       }
 
+      const allTags = getAllTags();
+
       listEl.innerHTML = filtered.map(t => {
         const isDone = t.status === 'Готово';
-        const projOpts = appData.projects.map(p =>
-          `<option value="${p.id}" ${t.projectId === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
+        const tagOpts = allTags.map(tag =>
+          `<option value="${escapeHtml(tag)}" ${t.tag === tag ? 'selected' : ''}>${escapeHtml(tag)}</option>`
         ).join('');
 
-        const partnerOpts = `<option value="">Без партнёра</option>` +
+        const currentP = isInternalTask(t.partnerId) ? INTERNAL_VALUE : t.partnerId;
+        const partnerOpts = `<option value="${INTERNAL_VALUE}" ${currentP === INTERNAL_VALUE ? 'selected' : ''}>Внутр. задача</option>` +
           appData.partners.map(pt =>
-            `<option value="${pt.id}" ${t.partnerId === pt.id ? 'selected' : ''}>${escapeHtml(pt.name)}</option>`
+            `<option value="${pt.id}" ${currentP === pt.id ? 'selected' : ''}>${escapeHtml(pt.name)}</option>`
           ).join('');
 
         const statusOpts = TASK_STATUSES.map(st =>
@@ -2332,18 +1970,17 @@
         return `
           <div class="line-row ${isDone ? 'done' : ''}">
             <input type="checkbox" class="line-chk" ${isDone ? 'checked' : ''} onchange="toggleTaskCompleted('${t.id}')" />
-            <input type="date" class="inline-input" value="${t.date}" onchange="updateTaskField('${t.id}', 'date', this.value)" />
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-              <span class="t-title" onclick="openTaskDetailModal('${t.id}')" title="Открыть задачу для чтения">${escapeHtml(t.title)}</span>
-              <button type="button" class="liquid-btn-soft btn-sm" style="padding:3px 8px;font-size:11px;flex-shrink:0;" onclick="openTaskDetailModal('${t.id}')">Открыть</button>
+            <div class="line-task-cell" onclick="openTaskDetailModal('${t.id}')" title="Нажмите, чтобы открыть и прочитать задачу">
+              <span class="line-task-text">${escapeHtml(t.title)}</span>
             </div>
-            <select class="inline-select" onchange="updateTaskField('${t.id}', 'projectId', this.value)">
-              ${projOpts}
+            <select class="compact-select" title="Тег задачи" onchange="updateTaskField('${t.id}', 'tag', this.value)">
+              ${tagOpts}
             </select>
-            <select class="inline-select" onchange="updateTaskField('${t.id}', 'partnerId', this.value)">
+            <select class="compact-select" title="Партнёр или внутренняя задача" onchange="updateTaskField('${t.id}', 'partnerId', this.value)">
               ${partnerOpts}
             </select>
-            <select class="inline-select" onchange="updateTaskField('${t.id}', 'status', this.value); renderLineTasks();">
+            <input type="date" class="compact-date" value="${t.date}" onchange="updateTaskField('${t.id}', 'date', this.value)" />
+            <select class="compact-select" title="Статус задачи" onchange="updateTaskField('${t.id}', 'status', this.value)">
               ${statusOpts}
             </select>
             <button type="button" class="del-btn" title="Удалить задачу" onclick="deleteTask('${t.id}')">✕</button>
@@ -2369,7 +2006,7 @@
         document.getElementById('partnerNameInput').focus();
         return;
       }
-      const note = document.getElementById('partnerNoteInput').value.trim() || 'Партнёр проекта';
+      const note = document.getElementById('partnerNoteInput').value.trim() || 'Партнёр / спикер';
 
       appData.partners.push({
         id: 'partner_' + Date.now(),
@@ -2392,7 +2029,7 @@
       });
 
       const filtered = enriched.filter(item => {
-        if (filterVal === 'WITH_TASKS' || filterVal === 'HIDE_EMPTY') {
+        if (filterVal === 'HIDE_EMPTY') {
           return item.tasks.length > 0;
         }
         return true;
@@ -2405,14 +2042,14 @@
 
       grid.innerHTML = filtered.map(({ partner, tasks }) => {
         const count = tasks.length;
-        const tasksPreview = count
+        const tasksHtml = count
           ? tasks.map(t => `
-              <div class="mini-task ${t.status === 'Готово' ? 'done' : ''}" onclick="openTaskDetailModal('${t.id}')" style="cursor:pointer;" title="Открыть задачу для чтения">
-                <span class="t-title">${escapeHtml(t.title)}</span>
-                <span class="t-badge">${t.status}</span>
+              <div class="partner-task-item ${t.status === 'Готово' ? 'done' : ''}" onclick="openTaskDetailModal('${t.id}')" title="Открыть задачу для чтения">
+                <span class="pt-title">${escapeHtml(t.title)}</span>
+                <span class="meta-pill tag-pill">#${escapeHtml(t.tag || 'Задача')}</span>
               </div>
             `).join('')
-          : `<div style="font-size:12px;color:var(--text-muted);">Задач пока не закреплено</div>`;
+          : `<div style="font-size:12px;color:var(--text-muted);">Закреплённых задач пока нет</div>`;
 
         return `
           <article class="glass-card partner-card">
@@ -2426,10 +2063,19 @@
               </span>
             </div>
 
-            <div class="project-tasks-preview">${tasksPreview}</div>
+            <div class="partner-tasks-list">${tasksHtml}</div>
+
+            <div style="margin-top:auto;padding-top:4px;display:flex;justify-content:flex-end;">
+              <button type="button" class="liquid-btn-soft btn-sm" onclick="openTaskModal('${partner.id}')">+ Задача партнёру</button>
+            </div>
           </article>
         `;
       }).join('');
+    }
+
+    function renderChips() {
+      document.getElementById('tasksCountChip').textContent = appData.tasks.length;
+      document.getElementById('partnersCountChip').textContent = appData.partners.length;
     }
 
     function escapeHtml(str) {
@@ -2441,15 +2087,13 @@
     }
 
     function renderAll() {
-      renderStatusPills();
-      renderProjects();
+      renderChips();
       renderTasksView();
       renderPartners();
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeProjectModal();
         closeTaskModal();
         closeTaskDetailModal();
         closePartnerModal();
