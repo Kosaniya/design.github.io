@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Текстовий марафон: Системні клієнти з Threads, LinkedIn та Instagram</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6MJR8DSPC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X6MJR8DSPC');
+  </script>
+  <style>
+    :root {
+      --bg-page: #f6f4ef;
+      --dark-bg: #14120e;
+      --dark-card: #1d1a14;
+      --dark-border: #2f2a20;
+      --card-bg: #ffffff;
+      --border: #e6e0d6;
+      --text-main: #181612;
+      --text-muted: #645e54;
+      --gold: #f5b82e;
+      --gold-hover: #e0a319;
+      --gold-soft: #fff6df;
+      --green-bg: #edf7f1;
+      --green-border: #cce8d6;
+      --green-text: #1e5638;
+      --yellow-bg: #fff9e6;
+      --yellow-border: #f3e0a6;
+      --red-bg: #fdf0ed;
+      --red-border: #f3cbc2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 20px 16px 80px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* TOP NAV */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .topbar a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: 0.15s ease;
+    }
+
+    .topbar a:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    /* DARK HERO */
+    .hero {
+      background: radial-gradient(circle at 88% 20%, #2c2414 0%, var(--dark-bg) 58%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 40px 36px;
+      margin-bottom: 28px;
+      border: 1px solid var(--dark-border);
+      box-shadow: 0 18px 40px rgba(20, 18, 14, 0.14);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 184, 46, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 184, 46, 0.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+      max-width: 780px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #cfc9be;
+      max-width: 680px;
+      margin-bottom: 26px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .metric-box {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: #b8b1a5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #14120e;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.16s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-dark {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.16s ease;
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8c6614;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+
+    /* CLIENT PATH / ROADMAP */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7c5809;
+      border: 1px solid #f2d996;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* MODULES */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .module-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .module-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .module-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .module-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .module-list li::before {
+      content: "• ";
+      color: #c28b12;
+      font-weight: 900;
+    }
+
+    .module-result {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    /* SCENARIOS */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .scenario-box {
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 13.5px;
+    }
+
+    .scenario-box.green {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+    }
+
+    .scenario-box.yellow {
+      background: var(--yellow-bg);
+      border: 1px solid var(--yellow-border);
+    }
+
+    .scenario-box.red {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+    }
+
+    .scenario-box h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    /* PRICING PACKAGES */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      background: var(--dark-bg);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 36px rgba(20, 18, 14, 0.16);
+    }
+
+    .price-tier {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #8c6614;
+      margin-bottom: 6px;
+    }
+
+    .price-card.featured .price-tier {
+      color: var(--gold);
+    }
+
+    .price-amount {
+      font-size: 34px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .price-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .price-card.featured .price-sub {
+      color: #c9c2b5;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .check {
+      color: #21884c;
+      font-weight: 900;
+    }
+
+    .price-card.featured .check {
+      color: var(--gold);
+    }
+
+    .btn-card {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      transition: 0.15s ease;
+    }
+
+    .btn-card:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .price-card.featured .btn-card {
+      background: var(--gold);
+      color: #14120e;
+      border: none;
+    }
+
+    .price-card.featured .btn-card:hover {
+      background: var(--gold-hover);
+    }
+
+    /* CASES & EXPERIENCE */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .case-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .case-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #7c5809;
+      margin-bottom: 8px;
+    }
+
+    .case-card h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .case-row {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .case-row strong {
+      color: var(--text-main);
+    }
+
+    .case-outcome {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* NICHE CHIPS + 3 CASE BUTTONS */
+    .niches-box {
+      background: var(--dark-bg);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid var(--dark-border);
+      margin-top: 18px;
+    }
+
+    .niches-box h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .niches-box p {
+      font-size: 14px;
+      color: #c7c0b3;
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      color: #f2ede4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .visuals-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .thumb-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .thumb-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .thumb-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #14120e;
+    }
+
+    .thumb-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #8c6614;
+      margin-bottom: 4px;
+    }
+
+    .thumb-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #181612;
+      margin-bottom: 10px;
+    }
+
+    .thumb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      border: 1px solid #f2d996;
+      color: #7c5809;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 9px;
+    }
+
+    /* FULLSCREEN LIGHTBOX MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(12, 11, 9, 0.94);
+      padding: 20px;
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-bar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      left: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10000;
+      pointer-events: none;
+    }
+
+    .modal-caption {
+      background: rgba(20, 18, 14, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      pointer-events: auto;
+    }
+
+    .modal-close {
+      background: var(--gold);
+      color: #14120e;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      margin-top: 42px;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div><strong>anastasiiaoutreach</strong> • Текстовий курс-марафон</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html">← Розрахунок вартості</a>
+        <a href="#pricing">Тарифи від 500 грн</a>
+        <a href="#cases">Кейси та досвід</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="pill">Текстовий формат • Без довгих відео • Готові шаблони</div>
+      <h1>Система залучення клієнтів з <span>Threads, LinkedIn та Instagram</span> без таргета</h1>
+      <p class="hero-sub">
+        Практичний текстовий марафон для експертів, майстрів і сервісних бізнесів: покрокові інструкції, робочі скрипти, Notion-шаблони та алгоритми пошуку клієнтів, які можна впровадити за кілька вечорів.
+      </p>
+
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-val">0 хв води</div>
+          <div class="metric-label">Тільки структурований текст, чек-листи та готові шаблони</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">4 канали</div>
+          <div class="metric-label">Threads, LinkedIn, Instagram та точковий Email/DM аутрич</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">13+ ніш</div>
+          <div class="metric-label">Від б’юті й психології до IT, B2B та великих івентів</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">від 500 грн</div>
+          <div class="metric-label">Доступ одразу після оплати + опція розбору та упаковки</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-gold">Обрати тариф марафону →</a>
+        <button type="button" class="btn-outline-dark" onclick="openModal('Frame 2147228594 (1)', 'Колаж візуальних упаковок для клієнтів')">
+          Переглянути візуали
+        </button>
+      </div>
+    </header>
+
+    <!-- 01. ЯК ЦЕ ПРАЦЮЄ -->
+    <section class="section">
+      <div class="section-tag">01 • Формат навчання</div>
+      <h2 class="section-title">Як влаштований текстовий марафон</h2>
+      <p class="section-desc">
+        Жодних годинних записів ефірів, які неможливо передивитися. Ви отримуєте чітку базу знань у текстовому форматі з прикладами повідомлень, таблицями та чек-листами.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">Крок 1</div>
+          <h3>Упаковка точки входу</h3>
+          <p>Оформлюєте шапку профілю, позиціонування та закріплені гілки так, щоб гість за 5 секунд розумів вашу цінність.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Крок 2</div>
+          <h3>Система контенту без ступору</h3>
+          <p>Збираєте рубрикатор під запити покупців і налаштовуєте Notion-план або AI-генератор ідей під вашу нішу.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Крок 3</div>
+          <h3>Активний пошук клієнтів</h3>
+          <p>Виходите на цільову аудиторію через прицільні коментарі у ветках, LinkedIn-пошук та живі перші повідомлення.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Крок 4</div>
+          <h3>Переведення діалогу в оплату</h3>
+          <p>Використовуєте готові скрипти кваліфікації, закриваєте заперечення та фіксуєте заявки без нав’язування.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ПРОГРАМА МАРАФОНУ -->
+    <section class="section" id="program">
+      <div class="section-tag">02 • Наповнення курсу</div>
+      <h2 class="section-title">Що всередині марафону</h2>
+      <p class="section-desc">
+        Усі матеріали структуровані за модулями: відкриваєте потрібний блок, берете шаблон і одразу адаптуєте під свій проєкт.
+      </p>
+
+      <div class="modules-grid">
+        <div class="module-card">
+          <div>
+            <div class="module-top">
+              <span class="module-badge">Модуль 1 • Упаковка</span>
+            </div>
+            <h3>Фундамент профілю, який продає</h3>
+            <ul class="module-list">
+              <li>Формула шапки профілю та біо під пошук клієнтів</li>
+              <li>Ключові слова у ніку, описі та постах для органічного пошуку</li>
+              <li>Структура закріплених гілок та хайлайтс під заявки</li>
+              <li>Чек-лист перевірки акаунту перед запуском активного пошуку</li>
+            </ul>
+          </div>
+          <div class="module-result">Результат: профіль готовий приймати холодний і теплий трафік</div>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-top">
+              <span class="module-badge">Модуль 2 • Контент-система</span>
+            </div>
+            <h3>Де брати теми, коли «ідей нуль»</h3>
+            <ul class="module-list">
+              <li>Матриця рубрик під експертів, послуги та локальний бізнес</li>
+              <li>Готовий шаблон контент-плану в Notion за рубриками</li>
+              <li>Як використовувати AI-помічника для генерації постів без шаблонності</li>
+              <li>Формати гілок у Threads, які збирають збереження та переходи в дірект</li>
+            </ul>
+          </div>
+          <div class="module-result">Результат: план публікацій на місяць вперед за 1 вечір</div>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-top">
+              <span class="module-badge">Модуль 3 • Коментинг і Threads</span>
+            </div>
+            <h3>Залучення клієнтів через цільові гілки</h3>
+            <ul class="module-list">
+              <li>Як знаходити гілки, де клієнти самі шукають підрядника</li>
+              <li>Схеми експертних коментарів, після яких переходять у профіль</li>
+              <li>Алгоритм щоденних дій на 20–30 хвилин без вигорання</li>
+              <li>Приклади вдалих і невдалих відгуків на запити аудиторії</li>
+            </ul>
+          </div>
+          <div class="module-result">Результат: перші діалоги з цільовими людьми без бюджету на рекламу</div>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-top">
+              <span class="module-badge">Модуль 4 • LinkedIn та Аутрич</span>
+            </div>
+            <h3>Прямий вихід на клієнтів та закордонний ринок</h3>
+            <ul class="module-list">
+              <li>Як сформувати портрет ідеального клієнта (ICP) і зібрати базу</li>
+              <li>Оформлення профілю LinkedIn для залучення клієнтів із США та Європи</li>
+              <li>Скрипти перших повідомлень (офери без спаму та «води»)</li>
+              <li>Система follow-up: як нагадувати про себе і доводити до дзвінка</li>
+            </ul>
+          </div>
+          <div class="module-result">Результат: прогнозований B2B та експертний потік лідів</div>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-top">
+              <span class="module-badge">Модуль 5 • Продажі в переписці</span>
+            </div>
+            <h3>Від «скільки коштує?» до оплати</h3>
+            <ul class="module-list">
+              <li>Як презентувати пакети послуг, пробний тиждень або розбір</li>
+              <li>Скрипти відповідей на заперечення «дорого» та «подумаю»</li>
+              <li>Як обґрунтовувати цінність без тиску та знижок</li>
+              <li>База готових текстових шаблонів для різних ніш</li>
+            </ul>
+          </div>
+          <div class="module-result">Результат: впевнена комунікація і вища конверсія з діректу</div>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <div class="module-top">
+              <span class="module-badge">Бонус • Інструменти</span>
+            </div>
+            <h3>Додаткові матеріали всередині</h3>
+            <ul class="module-list">
+              <li>Міні-гайд із підготовки профілю до пошуку клієнтів</li>
+              <li>Приклади Notion-просторів для клієнтів та контент-відділів</li>
+              <li>Логіка створення власного калькулятора вартості послуг</li>
+              <li>Доступ до оновлень текстової бази марафону</li>
+            </ul>
+          </div>
+          <div class="module-result">Результат: готові активи, які економлять десятки годин рутини</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. ЩО РОБИМО, ЯКЩО... -->
+    <section class="section">
+      <div class="section-tag">03 • Практичний підхід</div>
+      <h2 class="section-title">Що робимо, якщо…</h2>
+      <div class="scenarios-grid">
+        <div class="scenario-box green">
+          <h4>Немає часу дивитися довгі уроки</h4>
+          <p>Усе подано у вигляді структурованого тексту, схем та шаблонів. Можна читати з телефону і одразу копіювати потрібні зв’язки в роботу.</p>
+        </div>
+        <div class="scenario-box yellow">
+          <h4>Зовсім немає ідей, про що писати</h4>
+          <p>Використовуємо рубрикатор під болі клієнтів та Notion-шаблон контент-плану — теми формуються з реальних запитів вашої аудиторії.</p>
+        </div>
+        <div class="scenario-box red">
+          <h4>Блог ведеться, а заявок і продажів нуль</h4>
+          <p>Перебудовуємо шапку, закріпи та підключаємо активний коментинг у цільових гілках і точковий аутрич замість пасивного очікування охоплень.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ПАКЕТИ УЧАСТІ -->
+    <section class="section" id="pricing">
+      <div class="section-tag">04 • Пакети участі</div>
+      <h2 class="section-title">Три формати старту</h2>
+      <p class="section-desc">
+        Обирайте базовий самостійний формат або тариф із моїм персональним розбором і повною упаковкою профілю під ключ.
+      </p>
+
+      <div class="pricing-grid">
+        <!-- 500 ГРН -->
+        <div class="price-card">
+          <div>
+            <div class="price-tier">Тариф «База»</div>
+            <div class="price-amount">500 грн</div>
+            <div class="price-sub">Самостійне проходження текстового марафону у зручному темпі</div>
+            <ul class="price-features">
+              <li><span class="check">✓</span><span>Повний доступ до всіх 5 текстових модулів марафону</span></li>
+              <li><span class="check">✓</span><span>Шаблони шапок профілю, закріплених гілок та оферів</span></li>
+              <li><span class="check">✓</span><span>Скрипти перших повідомлень для Threads, LinkedIn та Instagram</span></li>
+              <li><span class="check">✓</span><span>Чек-лист підготовки профілю до активного пошуку клієнтів</span></li>
+              <li><span class="check">✓</span><span>Шаблон контент-плану в Notion</span></li>
+            </ul>
+          </div>
+          <a href="https://t.me/" target="_blank" class="btn-card">Обрати тариф за 500 грн</a>
+        </div>
+
+        <!-- 1000 ГРН -->
+        <div class="price-card featured">
+          <div>
+            <div class="price-tier">Тариф «Марафон + Розбір» • Оптимальний</div>
+            <div class="price-amount">1 000 грн</div>
+            <div class="price-sub">Усі матеріали курсу + мій індивідуальний аудит вашої сторінки</div>
+            <ul class="price-features">
+              <li><span class="check">✓</span><span><strong>Усе, що входить у тариф «База» (500 грн)</strong></span></li>
+              <li><span class="check">✓</span><span>Індивідуальний розбір вашого профілю під вашу нішу та ціль</span></li>
+              <li><span class="check">✓</span><span>Конкретні рекомендації щодо позиціонування, шапки та контенту</span></li>
+              <li><span class="check">✓</span><span>План дій: де саме шукати ваших клієнтів і з яких гілок почати</span></li>
+              <li><span class="check">✓</span><span>Мій сапорт у чаті на етапі впровадження правок</span></li>
+            </ul>
+          </div>
+          <a href="https://t.me/" target="_blank" class="btn-card">Обрати тариф за 1 000 грн</a>
+        </div>
+
+        <!-- 2000 ГРН -->
+        <div class="price-card">
+          <div>
+            <div class="price-tier">Тариф «Марафон + Розбір + Упаковка»</div>
+            <div class="price-amount">2 000 грн</div>
+            <div class="price-sub">Максимальний старт: знання + аудит + готове оформлення вашого профілю</div>
+            <ul class="price-features">
+              <li><span class="check">✓</span><span><strong>Усе з тарифів «База» та «Розбір»</strong></span></li>
+              <li><span class="check">✓</span><span>Повна упаковка профілю для старту під ключ</span></li>
+              <li><span class="check">✓</span><span>Прописане позиціонування, шапка профілю та структура закріпів</span></li>
+              <li><span class="check">✓</span><span>Оформлення візуальної концепції / шаблонів для старту публікацій</span></li>
+              <li><span class="check">✓</span><span>Персональні скрипти повідомлень, адаптовані під ваші послуги</span></li>
+            </ul>
+          </div>
+          <a href="https://t.me/" target="_blank" class="btn-card">Обрати тариф за 2 000 грн</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. КЕЙСИ ТА РЕАЛЬНИЙ ДОСВІД -->
+    <section class="section" id="cases">
+      <div class="section-tag">05 • Практичний бекграунд</div>
+      <h2 class="section-title">На чому побудована програма: мої кейси</h2>
+      <p class="section-desc">
+        Усі інструменти з марафону перевірені на реальних проєктах — від локального бізнесу та б’юті-сфери до B2B-продажів, IT-стартапів і масштабних івентів.
+      </p>
+
+      <div class="cases-grid">
+        <!-- КЕЙС 1 -->
+        <div class="case-card">
+          <span class="case-tag">Геймдев / GameDev • B2B</span>
+          <h3>Побудова відділу лідогенерації та B2B-продажів з нуля</h3>
+          <div class="case-row"><strong>Завдання:</strong> Організувати системний потік клієнтів для студії розробки ігор та вивести компанію на новий рівень доходу.</div>
+          <div class="case-row"><strong>Що зробила:</strong> Самостійно спроєктувала та запустила відділ лідогенерації. Розробила стратегію холодного аутрічу, налаштувала пошук ЛПР та інтегрувала CRM зі Slack і Notion.</div>
+          <div class="case-outcome">Результат: 12 великих B2B-клієнтів за рік із середнім чеком $3,000 – $5,000 за проєкт; особистий супровід пресейлів до підписання угод.</div>
+        </div>
+
+        <!-- КЕЙС 2 -->
+        <div class="case-card">
+          <span class="case-tag">IT-стартап • Ринок США</span>
+          <h3>Розробка стратегії залучення інвесторів</h3>
+          <div class="case-row"><strong>Завдання:</strong> Знайти релевантних інвесторів та організувати прямі контакти для закриття інвестиційного раунду.</div>
+          <div class="case-row"><strong>Що зробила:</strong> Сформувала профіль ідеального інвестора (ICP), провела ресерч ринку США, розробила стратегію комунікації (pitch) та налагодила прямий аутріч у LinkedIn та Email.</div>
+          <div class="case-outcome">Результат: Вихід на прямі Discovery calls з потенційними інвесторами, створена база контактів і система follow-up для фандрейзингу.</div>
+        </div>
+
+        <!-- КЕЙС 3 -->
+        <div class="case-card">
+          <span class="case-tag">Івент-маркетинг • FuckUp Nights</span>
+          <h3>SMM-стратегія, прогріви та медіапартнерства для івенту</h3>
+          <div class="case-row"><strong>Завдання:</strong> Забезпечити стабільне заповнення залів на подіях FuckUp Nights, посилити впізнаваність формату та залучити нових інформаційних партнерів.</div>
+          <div class="case-row"><strong>Що зробила:</strong> Розробила комплексну SMM-стратегію та воронки прогріву в сторіс і постах. Вибудувала комунікацію зі спікерами для створення живого контенту, оновила подачу креативів і провела роботу із залучення нових медіапартнерів.</div>
+          <div class="case-outcome">Результат: Повна заповненість залів на подіях, підключення нових медіапартнерів та високий органічний відгук аудиторії на креативи й анонси.</div>
+        </div>
+
+        <!-- КЕЙС 4 -->
+        <div class="case-card">
+          <span class="case-tag">Threads & LinkedIn • Закордонні та IT-проєкти</span>
+          <h3>Залучення лідів, демо-дзвінків та артистів США без реклами</h3>
+          <div class="case-row"><strong>Завдання:</strong> Залучити цільову аудиторію та потенційних клієнтів для платформи unlockexxpertise.online, інді-гри Night Stocker та американської музичної агенції.</div>
+          <div class="case-row"><strong>Що зробила:</strong> Вела Threads та LinkedIn під кожну задачу: для unlockexxpertise.online вибудувала контент і аутрич під запис на демо-дзвінки; для гри Night Stocker — просування через Threads; для музичної маркетингової агенції — прицільний лінкедін-пошук американських виконавців.</div>
+          <div class="case-outcome">Результат: Стабільний притік зацікавлених лідів на демо-дзвінки, суттєве зростання активної аудиторії гри та прямі діалоги з артистами зі США.</div>
+        </div>
+
+        <!-- КЕЙС 5 -->
+        <div class="case-card">
+          <span class="case-tag">Digital • Контент і візуал</span>
+          <h3>Розробка комплексної SMM та контент-стратегії</h3>
+          <div class="case-row"><strong>Завдання:</strong> Перетворити розрізнені соцмережі на системний інструмент залучення клієнтів та підвищити впізнаваність бренду.</div>
+          <div class="case-row"><strong>Що зробила:</strong> Провела аналіз ЦА й конкурентів, прописала рубрики та тексти під Tone of Voice бренду, створила візуальну упаковку профілів (сторіс, пости, каруселі, банери) та регулярний постинг.</div>
+          <div class="case-outcome">Результат: Цілісний візуальний і смисловий образ бренду, зростання залученості та база для органічного трафіку й лідів.</div>
+        </div>
+
+        <!-- КЕЙС 6 -->
+        <div class="case-card">
+          <span class="case-tag">Web / AI та CRM-процеси</span>
+          <h3>Запуск AI-продуктів та автоматизація комунікації</h3>
+          <div class="case-row"><strong>Завдання:</strong> Вивести на ринок AI-продукти (чат-бот, генератор зображень) та прибрати втрату заявок між маркетингом і продажами.</div>
+          <div class="case-row"><strong>Що зробила:</strong> Провела ресерч ринку, сформувала ТЗ і дискавері-фази, координувала розробників, дизайнерів та ML-інженерів; налаштувала єдиний пайплайн та інтеграцію лід-форм із Notion, Slack та CRM.</div>
+          <div class="case-outcome">Результат: Вчасний реліз AI-продуктів під запити ринку та 0 втрачених заявок завдяки прозорим дашбордам і автоматизації.</div>
+        </div>
+      </div>
+
+      <!-- ДОСВІД В INSTAGRAM ТА Б'ЮТІ/ЕКСПЕРТНИХ НІШАХ + КНОПКА ВІЗУАЛІВ -->
+      <div class="niches-box">
+        <h3>Досвід ведення Instagram, візуальної упаковки та стратегій у 13+ нішах</h3>
+        <p>
+          Окрім B2B та IT, я працювала з локальними бізнесами, магазинами й приватними експертами: формувала візуальний стиль стрічки й сторіс, прописувала рубрики, прогріви та стратегію залучення клієнтів з нуля.
+        </p>
+
+        <div class="chips">
+          <span class="chip">Психологія та Notion-простори</span>
+          <span class="chip">Фізіотерапевт</span>
+          <span class="chip">Студії масажу</span>
+          <span class="chip">Лазерна епіляція</span>
+          <span class="chip">Манікюр (стратегія + візуал)</span>
+          <span class="chip">Лашмейкер</span>
+          <span class="chip">Барбершоп</span>
+          <span class="chip">Дитячий садочок</span>
+          <span class="chip">Магазини дитячого одягу</span>
+          <span class="chip">Магазин дитячих килимків</span>
+          <span class="chip">Фешн-блогер</span>
+          <span class="chip">Парфумерія на розлив</span>
+          <span class="chip">Онлайн-школи та курси</span>
+        </div>
+
+        <button type="button" class="btn-gold" onclick="openModal('Frame 2147228594 (1)', 'Колаж візуальних упаковок: б’юті, дитячі бренди, експерти, масажі, барбершоп')">
+          Переглянути візуали
+        </button>
+
+        <!-- ТІЛЬКИ 3 КНОПКИ / КАРТКИ КЕЙСІВ -->
+        <div class="visuals-thumbs">
+          <div class="thumb-card" onclick="openModal('MA', 'Кейс: воронка продажів та лідогенерації для маркетингової агенції')">
+            <img data-base="MA" alt="Кейс воронки для маркетингової агенції" />
+            <div>
+              <div class="thumb-tag">Кейс • Воронка</div>
+              <div class="thumb-title">Воронка продажів та лідогенерації для маркетингової агенції</div>
+              <span class="thumb-btn">Переглянути кейс</span>
+            </div>
+          </div>
+
+          <div class="thumb-card" onclick="openModal('Instagram post - 8', 'Складання контент-плану з нуля в Notion за рубриками')">
+            <img data-base="Instagram post - 8" alt="Контент-план в Notion" />
+            <div>
+              <div class="thumb-tag">Notion • Система</div>
+              <div class="thumb-title">Складання контент-плану з нуля в Notion за рубриками</div>
+              <span class="thumb-btn">Переглянути приклад</span>
+            </div>
+          </div>
+
+          <div class="thumb-card" onclick="openModal('Instagram post - 19', 'Стратегія та бренд-простір у Notion для психолога')">
+            <img data-base="Instagram post - 19" alt="Стратегія і простір для психолога" />
+            <div>
+              <div class="thumb-tag">Стратегія • Notion</div>
+              <div class="thumb-title">Стратегія та простір для психолога</div>
+              <span class="thumb-btn">Переглянути кейс</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div class="modal" id="visualModal" onclick="closeModalOnBg(event)">
+    <div class="modal-bar">
+      <div class="modal-caption" id="modalCaption">Візуали робіт</div>
+      <button type="button" class="modal-close" onclick="closeModal()">Закрити ✕</button>
+    </div>
+    <img id="modalImg" src="" alt="Перегляд візуалу" />
+  </div>
+
+  <script>
+    const modal = document.getElementById("visualModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+    const exts = [".png", ".jpg", ".jpeg", ".webp"];
+
+    function loadWithFallback(imgEl, baseName) {
+      let i = 0;
+      function tryNext() {
+        if (i >= exts.length) return;
+        imgEl.src = encodeURI(baseName + exts[i]);
+        i++;
+      }
+      imgEl.onerror = tryNext;
+      tryNext();
+    }
+
+    document.querySelectorAll("img[data-base]").forEach(function (img) {
+      loadWithFallback(img, img.getAttribute("data-base"));
+    });
+
+    function openModal(baseName, caption) {
+      loadWithFallback(modalImg, baseName);
+      modalCaption.textContent = caption || "Візуали робіт";
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
