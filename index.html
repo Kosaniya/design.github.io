@@ -50,7 +50,7 @@
     }
 
     .wrap {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -61,30 +61,39 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--accent);
       border-radius: 18px;
-      padding: 26px 28px;
-      margin-bottom: 22px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
     }
 
     .hero h1 {
       font-size: 28px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--text-main);
     }
 
     .hero p {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--text-muted);
-      max-width: 760px;
+      max-width: 820px;
     }
 
-    /* Main Mode Tabs */
+    /* Top Bar: Tabs + Top Link Tiles */
+    .top-bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
     .mode-tabs {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
     }
 
     .mode-tab {
@@ -128,6 +137,385 @@
     .mode-tab.active .tab-badge {
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
+    }
+
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+
+    .top-link-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-decoration: none;
+      color: var(--text-main);
+      min-width: 220px;
+      box-shadow: 0 4px 14px rgba(29, 27, 24, 0.03);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .top-link-tile:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Two-column Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
+    }
+
+    .box-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .box-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--soft-tint);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+      user-select: none;
+    }
+
+    .item:hover {
+      border-color: #d4b6a6;
+      background: #fffdfb;
+    }
+
+    .item.checked {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .item-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Package Selector Group (for 1 / 5 / 10 options) */
+    .pkg-card {
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--soft-tint);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .pkg-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pkg-card-head {
+      margin-bottom: 10px;
+    }
+
+    .pkg-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pkg-opt-btn {
+      flex: 1 1 115px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .pkg-opt-btn:hover {
+      border-color: #d4b6a6;
+      background: #fffdfb;
+    }
+
+    .pkg-opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(184, 93, 56, 0.2);
+    }
+
+    .pkg-opt-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pkg-opt-btn.selected .pkg-opt-label {
+      color: #ffffff;
+    }
+
+    .pkg-opt-price {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pkg-opt-btn.selected .pkg-opt-price {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Bottom Bar under Packages */
+    .bottom-bar {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .summary-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.05);
+    }
+
+    .summary-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .summary-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-title-group h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .count-chip {
+      background: #f1ede6;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .summary-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .total-panel {
+      background: var(--forest);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .total-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+
+    .total-price {
+      font-size: 20px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .reset-btn:hover {
+      border-color: #d4b6a6;
+      color: var(--text-main);
+      background: var(--soft-tint);
+    }
+
+    .selected-preview {
+      margin-top: 14px;
+      border: 1px dashed #dfd8cd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--soft-tint);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 8px 6px;
+    }
+
+    .sel-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee9e0;
+      color: var(--text-main);
+    }
+
+    .sel-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Course Tile */
+    .course-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .course-tile:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .link-tile-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .link-tile-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .link-tile-arrow {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     /* Guide View Styles */
@@ -374,374 +762,15 @@
       background: #dceee4;
     }
 
-    /* Two-column layout */
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
-      gap: 22px;
-      align-items: start;
-    }
-
-    .left-col {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: sticky;
-      top: 20px;
-    }
-
-    .box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
-    }
-
-    .box-title {
-      font-size: 21px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .box-sub {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .items {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 15px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--soft-tint);
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease;
-      user-select: none;
-    }
-
-    .item:hover {
-      border-color: #d4b6a6;
-      background: #fffdfb;
-    }
-
-    .item.checked {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .item-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .item-left input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .item-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .item-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.45;
-    }
-
-    .item-price {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-    }
-
-    /* Package Selector Group (for 1 / 5 / 10 options) */
-    .pkg-card {
-      padding: 14px 15px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--soft-tint);
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .pkg-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .pkg-card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .pkg-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pkg-opt-btn {
-      flex: 1 1 120px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.16s ease;
-    }
-
-    .pkg-opt-btn:hover {
-      border-color: #d4b6a6;
-      background: #fffdfb;
-    }
-
-    .pkg-opt-btn.selected {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(184, 93, 56, 0.2);
-    }
-
-    .pkg-opt-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .pkg-opt-btn.selected .pkg-opt-label {
-      color: #ffffff;
-    }
-
-    .pkg-opt-price {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .pkg-opt-btn.selected .pkg-opt-price {
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* Right Column: Ваш розрахунок */
-    .summary-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.05);
-    }
-
-    .summary-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .summary-head h2 {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .count-chip {
-      background: #f1ede6;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .selected-preview {
-      min-height: 84px;
-      max-height: 240px;
-      overflow-y: auto;
-      border: 1px dashed #dfd8cd;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 16px;
-      background: var(--soft-tint);
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .empty-msg {
-      text-align: center;
-      padding: 16px 6px;
-    }
-
-    .sel-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px solid #eee9e0;
-      color: var(--text-main);
-    }
-
-    .sel-row:last-child {
-      border-bottom: none;
-    }
-
-    .total-panel {
-      background: var(--forest);
-      color: #fff;
-      border-radius: 14px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .total-label {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .total-price {
-      font-size: 24px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .copy-btn {
-      width: 100%;
-      margin-top: 4px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s ease;
-    }
-
-    .copy-btn:hover {
-      background: var(--accent-dark);
-    }
-
-    .reset-btn {
-      width: 100%;
-      margin-top: 8px;
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .reset-btn:hover {
-      border-color: #d4b6a6;
-      color: var(--text-main);
-      background: var(--soft-tint);
-    }
-
-    /* Link Tiles */
-    .link-tiles {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .link-tile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 18px;
-      text-decoration: none;
-      color: var(--text-main);
-      box-shadow: 0 6px 18px rgba(29, 27, 24, 0.04);
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
-    }
-
-    .link-tile:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-1px);
-    }
-
-    .link-tile-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .link-tile-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
-    .link-tile-arrow {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 860px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .right-col {
-        position: static;
-      }
+    @media (max-width: 920px) {
+      .packages-grid,
+      .bottom-bar,
       .step-grid,
       .step-grid-3 {
         grid-template-columns: 1fr;
+      }
+      .top-links {
+        justify-content: flex-start;
       }
     }
   </style>
@@ -754,20 +783,39 @@
         <p>Обирайте готові пакети зі стратегії, систем пошуку клієнтів та візуального оформлення нижче, щоб сформувати точний кошторис під ваші задачі.</p>
       </header>
 
-      <nav class="mode-tabs sans" aria-label="Розділи сторінки">
-        <button type="button" class="mode-tab active" id="tabBtnCalc" onclick="switchTab('calc')">
-          <span>Пакетні послуги</span>
-        </button>
-        <button type="button" class="mode-tab" id="tabBtnGuide" onclick="switchTab('guide')">
-          <span>Покроковий гайд для старту</span>
-          <span class="tab-badge">8 кроків</span>
-        </button>
-      </nav>
+      <div class="top-bar">
+        <nav class="mode-tabs sans" aria-label="Розділи сторінки">
+          <button type="button" class="mode-tab active" id="tabBtnCalc" onclick="switchTab('calc')">
+            <span>Пакетні послуги</span>
+          </button>
+          <button type="button" class="mode-tab" id="tabBtnGuide" onclick="switchTab('guide')">
+            <span>Покроковий гайд для старту</span>
+            <span class="tab-badge">8 кроків</span>
+          </button>
+        </nav>
 
-      <div class="layout" id="calcView">
-        <!-- Лівий стовпчик -->
-        <div class="left-col">
-          <!-- Блок 1: Стратегія та залучення клієнтів -->
+        <div class="top-links sans">
+          <a href="https://t.me/dessoftframes" target="_blank" rel="noopener noreferrer" class="top-link-tile">
+            <div>
+              <div class="link-tile-title">Приклади моїх робіт</div>
+              <div class="link-tile-sub">https://t.me/dessoftframes</div>
+            </div>
+            <span class="link-tile-arrow">→</span>
+          </a>
+
+          <a href="https://t.me/anastaslyk" target="_blank" rel="noopener noreferrer" class="top-link-tile">
+            <div>
+              <div class="link-tile-title">Зв'язатися зі мною</div>
+              <div class="link-tile-sub">ТГ: https://t.me/anastaslyk</div>
+            </div>
+            <span class="link-tile-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="calcView">
+        <div class="packages-grid">
+          <!-- Ліва колонка: Стратегія та залучення клієнтів -->
           <section class="box">
             <div class="box-title">Стратегія та залучення клієнтів</div>
             <div class="box-sub sans">Готові стратегії, системи пошуку клієнтів та база контактів під ключ</div>
@@ -830,7 +878,7 @@
             </div>
           </section>
 
-          <!-- Блок 2: Візуал та упаковка -->
+          <!-- Права колонка: Візуал та упаковка -->
           <section class="box">
             <div class="box-title">Візуал та упаковка</div>
             <div class="box-sub sans">Готові пакети оформлення профілю та візуального контенту</div>
@@ -850,10 +898,8 @@
               <!-- Пости -->
               <div class="pkg-card" id="card-posts">
                 <div class="pkg-card-head">
-                  <div>
-                    <div class="item-name">Пости</div>
-                    <div class="item-desc">Натисніть на потрібний обсяг (повторний клік знімає вибір)</div>
-                  </div>
+                  <div class="item-name">Пости</div>
+                  <div class="item-desc">Натисніть на потрібний обсяг (повторний клік знімає вибір)</div>
                 </div>
                 <div class="pkg-options">
                   <button type="button" class="pkg-opt-btn" data-group="posts" data-label="Візуал: 1 пост" data-price="200" onclick="selectOption(this)">
@@ -870,10 +916,8 @@
               <!-- Каруселі -->
               <div class="pkg-card" id="card-carousels">
                 <div class="pkg-card-head">
-                  <div>
-                    <div class="item-name">Каруселі</div>
-                    <div class="item-desc">Натисніть на потрібний обсяг (повторний клік знімає вибір)</div>
-                  </div>
+                  <div class="item-name">Каруселі</div>
+                  <div class="item-desc">Натисніть на потрібний обсяг (повторний клік знімає вибір)</div>
                 </div>
                 <div class="pkg-options">
                   <button type="button" class="pkg-opt-btn" data-group="carousels" data-label="Візуал: 1 карусель" data-price="450" onclick="selectOption(this)">
@@ -890,10 +934,8 @@
               <!-- Сторіс -->
               <div class="pkg-card" id="card-stories">
                 <div class="pkg-card-head">
-                  <div>
-                    <div class="item-name">Сторіс</div>
-                    <div class="item-desc">Натисніть на потрібний обсяг (повторний клік знімає вибір)</div>
-                  </div>
+                  <div class="item-name">Сторіс</div>
+                  <div class="item-desc">Натисніть на потрібний обсяг (повторний клік знімає вибір)</div>
                 </div>
                 <div class="pkg-options">
                   <button type="button" class="pkg-opt-btn" data-group="stories" data-label="Візуал: 1 сторіс" data-price="100" onclick="selectOption(this)">
@@ -914,56 +956,43 @@
           </section>
         </div>
 
-        <!-- Правий стовпчик -->
-        <div class="right-col">
+        <!-- Нижній блок: Ваш розрахунок (ліворуч) та КУРС (праворуч) -->
+        <div class="bottom-bar">
           <aside class="summary-box">
-            <div class="summary-head">
-              <h2>Ваш розрахунок</h2>
-              <span class="count-chip sans" id="selectedCount">0 обрано</span>
+            <div class="summary-top-row">
+              <div class="summary-title-group">
+                <h2>Ваш розрахунок</h2>
+                <span class="count-chip sans" id="selectedCount">0 обрано</span>
+              </div>
+
+              <div class="summary-actions-inline sans">
+                <div class="total-panel">
+                  <span class="total-label">Разом до сплати</span>
+                  <span class="total-price" id="finalTotal">0 грн</span>
+                </div>
+
+                <button type="button" class="copy-btn" id="copyBtn" onclick="copyEstimate()">
+                  Скопіювати розрахунок для відправки
+                </button>
+
+                <button type="button" class="reset-btn" id="resetBtn" onclick="resetAll()" style="display: none;">
+                  Очистити
+                </button>
+              </div>
             </div>
 
             <div class="selected-preview sans" id="selectedList">
-              <div class="empty-msg">Оберіть пакети зліва, щоб сформувати кошторис</div>
+              <div class="empty-msg">Оберіть пакети вище, щоб сформувати кошторис</div>
             </div>
-
-            <div class="total-panel sans">
-              <span class="total-label">Разом до сплати</span>
-              <span class="total-price" id="finalTotal">0 грн</span>
-            </div>
-
-            <button type="button" class="copy-btn sans" id="copyBtn" onclick="copyEstimate()">
-              Скопіювати розрахунок для відправки
-            </button>
-            <button type="button" class="reset-btn sans" id="resetBtn" onclick="resetAll()" style="display: none;">
-              Очистити вибір
-            </button>
           </aside>
 
-          <div class="link-tiles sans">
-            <a href="https://t.me/dessoftframes" target="_blank" rel="noopener noreferrer" class="link-tile">
-              <div>
-                <div class="link-tile-title">Приклади моїх робіт</div>
-                <div class="link-tile-sub">https://t.me/dessoftframes</div>
-              </div>
-              <span class="link-tile-arrow">→</span>
-            </a>
-
-            <a href="https://t.me/anastaslyk" target="_blank" rel="noopener noreferrer" class="link-tile">
-              <div>
-                <div class="link-tile-title">Зв'язатися зі мною</div>
-                <div class="link-tile-sub">ТГ: https://t.me/anastaslyk</div>
-              </div>
-              <span class="link-tile-arrow">→</span>
-            </a>
-
-            <a href="https://kosaniya.github.io/design.github.io/marathon.html" target="_blank" rel="noopener noreferrer" class="link-tile">
-              <div>
-                <div class="link-tile-title">КУРС</div>
-                <div class="link-tile-sub">Марафон для експертів, майстрів і сервісних бізнесів: покрокові інструкції, робочі скрипти, Notion-шаблони та алгоритми пошуку клієнтів, які можна впровадити за кілька вечорів.</div>
-              </div>
-              <span class="link-tile-arrow">→</span>
-            </a>
-          </div>
+          <a href="https://kosaniya.github.io/design.github.io/marathon.html" target="_blank" rel="noopener noreferrer" class="course-tile sans">
+            <div>
+              <div class="link-tile-title">КУРС</div>
+              <div class="link-tile-sub">Марафон для експертів, майстрів і сервісних бізнесів: покрокові інструкції, робочі скрипти, Notion-шаблони та алгоритми пошуку клієнтів, які можна впровадити за кілька вечорів.</div>
+            </div>
+            <span class="link-tile-arrow">→</span>
+          </a>
         </div>
       </div>
 
@@ -1297,10 +1326,10 @@
       document.getElementById('selectedCount').textContent = count + ' обрано';
       document.getElementById('selectedList').innerHTML = previewLines.length
         ? previewLines.join('')
-        : '<div class="empty-msg">Оберіть пакети зліва, щоб сформувати кошторис</div>';
+        : '<div class="empty-msg">Оберіть пакети вище, щоб сформувати кошторис</div>';
 
       document.getElementById('finalTotal').textContent = fmt(total);
-      document.getElementById('resetBtn').style.display = count > 0 ? 'block' : 'none';
+      document.getElementById('resetBtn').style.display = count > 0 ? 'inline-block' : 'none';
     }
 
     function resetAll() {
@@ -1337,7 +1366,7 @@
 
     function switchTab(tab) {
       const isGuide = tab === 'guide';
-      document.getElementById('calcView').style.display = isGuide ? 'none' : 'grid';
+      document.getElementById('calcView').style.display = isGuide ? 'none' : 'block';
       document.getElementById('guideView').classList.toggle('active', isGuide);
       document.getElementById('tabBtnCalc').classList.toggle('active', !isGuide);
       document.getElementById('tabBtnGuide').classList.toggle('active', isGuide);
