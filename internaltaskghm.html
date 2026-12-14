@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0064)https://kosaniya.github.io/design.github.io/internaltaskghm.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Таски та Проєкти ✨</title>
 <style>
@@ -70,6 +70,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-s
 .pt{display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(243,178,92,.25);padding-top:10px}
 .pti{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.7);cursor:pointer}.pti.done span:first-child{text-decoration:line-through;opacity:.6}
 .pti span:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Проєкти: плашки + квадратики */
+.pj-bar{padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pj-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pjp{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:14px;font-size:13.5px;font-weight:700;font-family:inherit;color:var(--mut);background:rgba(255,255,255,.8);border:1px solid rgba(243,178,92,.3);cursor:pointer;transition:.18s}
+.pjp:hover{border-color:rgba(243,178,92,.7);transform:translateY(-1px)}
+.pjp.on{background:linear-gradient(135deg,#ffe9a3,#ffd08a 60%,#ffc079);color:#7a420c;border-color:rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(240,170,80,.28),inset 0 1.5px 1px rgba(255,255,255,.9)}
+.pjp.on .chip{background:rgba(255,255,255,.7)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sq{aspect-ratio:1;border-radius:15px;padding:10px;background:linear-gradient(135deg,#fff3c9,#ffe3b5);border:1px solid rgba(243,178,92,.4);cursor:pointer;display:flex;flex-direction:column;gap:6px;overflow:hidden;transition:.15s;min-width:0}
+.sq:hover{transform:translateY(-2px);border-color:var(--o2);box-shadow:0 8px 18px rgba(200,140,60,.18)}
+.sq b{font-size:10px;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq .sqt{font-size:12.5px;font-weight:700;word-break:break-word;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.sq .sqf{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.sq.done{opacity:.55}.sq.done .sqt{text-decoration:line-through}
+.sq.addsq{background:rgba(255,255,255,.55);border:2px dashed rgba(243,178,92,.55);align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--deep)}
+.sq.addsq:hover{background:rgba(255,230,170,.6)}
 /* Модалки */
 .mb{position:fixed;inset:0;z-index:1000;background:rgba(90,60,20,.3);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}.mb.open{display:flex}
 .mc{width:100%;max-width:560px;background:rgba(255,253,246,.98);border:1px solid #fff;border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(180,120,40,.25);display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto}
@@ -95,8 +111,8 @@ textarea.fi{resize:vertical}.mf{display:flex;justify-content:flex-end;gap:10px;m
  </div>
 </header>
 <nav class="tabs">
- <button class="tab btn on" id="tab-tasks" onclick="mainTab('tasks')">Таски <span class="chip" id="c-tasks">0</span></button>
- <button class="tab" id="tab-projects" onclick="mainTab('projects')">Проєкти <span class="chip" id="c-projects">0</span></button>
+ <button class="tab btn on" id="tab-tasks" onclick="mainTab('tasks')">Таски <span class="chip" id="c-tasks">1</span></button>
+ <button class="tab" id="tab-projects" onclick="mainTab('projects')">Проєкти <span class="chip" id="c-projects">1</span></button>
 </nav>
 
 <section class="view on" id="v-tasks">
@@ -106,7 +122,7 @@ textarea.fi{resize:vertical}.mf{display:flex;justify-content:flex-end;gap:10px;m
    <button class="soft sm" id="m-line" onclick="taskMode('line')">Scrum</button>
   </div>
   <div class="nav">
-   <button class="soft sm" onclick="chMonth(-1)">←</button><div class="ml" id="monthLabel"></div><button class="soft sm" onclick="chMonth(1)">→</button>
+   <button class="soft sm" onclick="chMonth(-1)">←</button><div class="ml" id="monthLabel">Грудень 2026</div><button class="soft sm" onclick="chMonth(1)">→</button>
    <button class="soft sm" onclick="goToday()">Сьогодні</button>
   </div>
  </div>
@@ -120,11 +136,17 @@ textarea.fi{resize:vertical}.mf{display:flex;justify-content:flex-end;gap:10px;m
     <button class="pill" id="sf-nodate" onclick="sideFilter('nodate')">Без дати</button>
     <button class="pill" id="sf-all" onclick="sideFilter('all')">Усі</button>
    </div>
-   <select class="cs" id="sideProject" onchange="renderSide()"></select>
-   <div class="sl-list" id="sideList"></div>
+   <select class="cs" id="sideProject" onchange="renderSide()"><option value="ALL">Усі проєкти</option><option value="INTERNAL">Внутрішні таски</option><option value="project_1796918705629">FN</option></select>
+   <div class="sl-list" id="sideList"><div class="sl " draggable="true" ondragstart="dragStart('task_1796918830820',event)" ondragend="dragEnd(event)" title="Усі таски по FN 
+Відео спікеры, шукаємо волонтеров ,годовые билеты, софия партнеры ,спонсоры поиск, лума , спикеры хайлайтс, фотозоны мерч, карусель синамоны и бутылки, комьюнти перкс дизайн">
+  <div class="slt" onclick="openEdit('task_1796918830820')">Усі таски по FN 
+Відео спікеры, шукаємо волонтеров ,годовые билеты, софия партнеры ,спонсоры поиск, лума , спикеры хайлайтс, фотозоны мерч, карусель синамоны и бутылки, комьюнти перкс дизайн</div>
+  <div class="slm"><span class="mp tag">#Different</span><span class="mp p">FN</span><span class="mp">11.12</span></div></div></div>
   </aside>
   <div style="min-width:0">
-  <div class="glass box" id="b-calendar"><div class="wd"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div></div><div class="cg" id="cg"></div></div>
+  <div class="glass box" id="b-calendar"><div class="wd"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div></div><div class="cg" id="cg"><div class="day mu"><div class="dh"><span>30</span></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-01',event)"><div class="dh"><span>1</span><button class="add" onclick="openTask(null,'2026-12-01')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-02',event)"><div class="dh"><span>2</span><button class="add" onclick="openTask(null,'2026-12-02')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-03',event)"><div class="dh"><span>3</span><button class="add" onclick="openTask(null,'2026-12-03')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-04',event)"><div class="dh"><span>4</span><button class="add" onclick="openTask(null,'2026-12-04')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-05',event)"><div class="dh"><span>5</span><button class="add" onclick="openTask(null,'2026-12-05')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-06',event)"><div class="dh"><span>6</span><button class="add" onclick="openTask(null,'2026-12-06')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-07',event)"><div class="dh"><span>7</span><button class="add" onclick="openTask(null,'2026-12-07')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-08',event)"><div class="dh"><span>8</span><button class="add" onclick="openTask(null,'2026-12-08')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-09',event)"><div class="dh"><span>9</span><button class="add" onclick="openTask(null,'2026-12-09')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-10',event)"><div class="dh"><span>10</span><button class="add" onclick="openTask(null,'2026-12-10')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-11',event)"><div class="dh"><span>11</span><button class="add" onclick="openTask(null,'2026-12-11')">+</button></div><div class="ev " draggable="true" ondragstart="dragStart('task_1796918830820',event)" ondragend="dragEnd(event)" onclick="openEdit('task_1796918830820')" title="Усі таски по FN 
+Відео спікеры, шукаємо волонтеров ,годовые билеты, софия партнеры ,спонсоры поиск, лума , спикеры хайлайтс, фотозоны мерч, карусель синамоны и бутылки, комьюнти перкс дизайн"><button class="x" title="Прибрати з дня — таска лишається в списку" onclick="event.stopPropagation();unschedule('task_1796918830820')">✕</button><b>#Different • FN</b><span>Усі таски по FN 
+Відео спікеры, шукаємо волонтеров ,годовые билеты, софия партнеры ,спонсоры поиск, лума , спикеры хайлайтс, фотозоны мерч, карусель синамоны и бутылки, комьюнти перкс дизайн</span></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-12',event)"><div class="dh"><span>12</span><button class="add" onclick="openTask(null,'2026-12-12')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-13',event)"><div class="dh"><span>13</span><button class="add" onclick="openTask(null,'2026-12-13')">+</button></div></div><div class="day today" ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-14',event)"><div class="dh"><span>14</span><button class="add" onclick="openTask(null,'2026-12-14')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-15',event)"><div class="dh"><span>15</span><button class="add" onclick="openTask(null,'2026-12-15')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-16',event)"><div class="dh"><span>16</span><button class="add" onclick="openTask(null,'2026-12-16')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-17',event)"><div class="dh"><span>17</span><button class="add" onclick="openTask(null,'2026-12-17')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-18',event)"><div class="dh"><span>18</span><button class="add" onclick="openTask(null,'2026-12-18')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-19',event)"><div class="dh"><span>19</span><button class="add" onclick="openTask(null,'2026-12-19')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-20',event)"><div class="dh"><span>20</span><button class="add" onclick="openTask(null,'2026-12-20')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-21',event)"><div class="dh"><span>21</span><button class="add" onclick="openTask(null,'2026-12-21')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-22',event)"><div class="dh"><span>22</span><button class="add" onclick="openTask(null,'2026-12-22')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-23',event)"><div class="dh"><span>23</span><button class="add" onclick="openTask(null,'2026-12-23')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-24',event)"><div class="dh"><span>24</span><button class="add" onclick="openTask(null,'2026-12-24')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-25',event)"><div class="dh"><span>25</span><button class="add" onclick="openTask(null,'2026-12-25')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-26',event)"><div class="dh"><span>26</span><button class="add" onclick="openTask(null,'2026-12-26')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-27',event)"><div class="dh"><span>27</span><button class="add" onclick="openTask(null,'2026-12-27')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-28',event)"><div class="dh"><span>28</span><button class="add" onclick="openTask(null,'2026-12-28')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-29',event)"><div class="dh"><span>29</span><button class="add" onclick="openTask(null,'2026-12-29')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-30',event)"><div class="dh"><span>30</span><button class="add" onclick="openTask(null,'2026-12-30')">+</button></div></div><div class="day " ondragover="dayOver(event)" ondragleave="this.classList.remove('over')" ondrop="dropOnDay('2026-12-31',event)"><div class="dh"><span>31</span><button class="add" onclick="openTask(null,'2026-12-31')">+</button></div></div><div class="day mu"><div class="dh"><span>1</span></div></div><div class="day mu"><div class="dh"><span>2</span></div></div><div class="day mu"><div class="dh"><span>3</span></div></div></div></div>
 
  <div class="glass box" id="b-line" style="display:none">
   <div class="lf">
@@ -144,25 +166,31 @@ textarea.fi{resize:vertical}.mf{display:flex;justify-content:flex-end;gap:10px;m
 </section>
 
 <section class="view" id="v-projects">
- <div class="glass bar">
-  <div class="row"><span class="fl" style="font-size:13px">Фільтр проєктів:</span>
-   <select class="cs auto" id="pFilter" style="min-width:245px" onchange="renderProjects()"><option value="ALL">Показувати всі проєкти</option><option value="HIDE">Сховати проєкти без тасок</option></select></div>
+ <div class="glass pj-bar">
+  <div class="pj-row" id="pjRow"></div>
   <button class="btn sm" onclick="openProject()">+ Проєкт</button>
  </div>
- <div class="pg" id="pg"></div>
+ <div class="cal-layout" id="pjLayout">
+  <aside class="glass side" id="pjSide">
+   <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 id="pjTitle">Проєкт</h3><button class="btn sm" style="padding:6px 12px" title="Додати таску в проєкт" onclick="openTask(selProj)">+</button></div>
+   <div class="hint" id="pjNote"></div>
+   <div class="sl-list" id="pjList"></div>
+  </aside>
+  <div class="glass box"><div class="tg" id="pjGrid"></div></div>
+ </div>
 </section>
 </div>
 
 <!-- Модалка таски -->
 <div class="mb" id="mTask" onclick="if(event.target===this)closeM('mTask')"><div class="mc">
- <div class="mh"><h3 id="mTaskTitle">Нова таска</h3><button class="soft sm" onclick="closeM('mTask')">✕</button></div>
- <div class="fg"><label class="fl">Проєкт або внутрішня таска</label><select class="fs" id="tProject"></select></div>
- <div class="fg"><label class="fl">Тег (оберіть або введіть свій)</label><div class="row" style="flex-wrap:nowrap"><select class="fs" id="tTag" style="max-width:175px"></select><input class="fi" id="tCustom" placeholder="Свій тег (наприклад: Рілс)…"></div></div>
+ <div class="mh"><h3 id="mTaskTitle">Таска — читання та редагування</h3><button class="soft sm" onclick="closeM('mTask')">✕</button></div>
+ <div class="fg"><label class="fl">Проєкт або внутрішня таска</label><select class="fs" id="tProject"><option value="INTERNAL">Внутрішня таска</option><option value="project_1796918705629" selected="">FN</option></select></div>
+ <div class="fg"><label class="fl">Тег (оберіть або введіть свій)</label><div class="row" style="flex-wrap:nowrap"><select class="fs" id="tTag" style="max-width:175px"><option value="Відео">Відео</option><option value="Дизайн">Дизайн</option><option value="Креатив">Креатив</option><option value="Текст">Текст</option><option value="Пост">Пост</option><option value="Розсилка">Розсилка</option><option value="Different" selected="">Different</option></select><input class="fi" id="tCustom" placeholder="Свій тег (наприклад: Рілс)…"></div></div>
  <div class="fg"><label class="fl">Дата (можна залишити порожньою — таска буде у списку без дати)</label><input type="date" class="fi" id="tDate"></div>
- <div class="fg"><label class="fl">Статус</label><select class="fs" id="tStatus"></select></div>
+ <div class="fg"><label class="fl">Статус</label><select class="fs" id="tStatus"><option value="До виконання" selected="">До виконання</option><option value="В роботі">В роботі</option><option value="На перевірці">На перевірці</option><option value="Готово">Готово</option></select></div>
  <div class="fg"><label class="fl">Текст таски / сценарій</label><textarea class="fi" id="tTitle" rows="4" placeholder="Опишіть таску, сценарій або деталі…"></textarea></div>
  <div class="fg"><label class="fl">Нотатки (опційно)</label><textarea class="fi" id="tNotes" rows="2" placeholder="Посилання, референси, акценти…"></textarea></div>
- <div class="mf" style="justify-content:space-between"><button class="soft sm" id="tDelBtn" onclick="delFromModal()">Видалити назавжди</button><div class="row"><button class="soft sm" onclick="closeM('mTask')">Скасувати</button><button class="btn sm" onclick="saveTask()">Зберегти</button></div></div>
+ <div class="mf" style="justify-content:space-between"><button class="soft sm" id="tDelBtn" onclick="delFromModal()" style="display: inline-flex;">Видалити назавжди</button><div class="row"><button class="soft sm" onclick="closeM('mTask')">Скасувати</button><button class="btn sm" onclick="saveTask()">Зберегти</button></div></div>
 </div></div>
 
 <!-- Модалка проєкту -->
@@ -295,17 +323,25 @@ function renderLine(){
 /* Проєкти */
 function openProject(){$('pName').value='';$('pNote').value='';$('mProject').classList.add('open')}
 function saveProject(){const name=$('pName').value.trim();if(!name){$('pName').focus();return}D.projects.push({id:'project_'+Date.now(),name,note:$('pNote').value.trim()||'Проєкт'});save();closeM('mProject');renderAll()}
+let selProj=null;
+function selectProject(id){selProj=id;renderProjects()}
 function renderProjects(){
- const hide=($('pFilter')||{}).value==='HIDE';
- const list=D.projects.map(p=>({p,t:D.tasks.filter(t=>t.partnerId===p.id)})).filter(x=>!hide||x.t.length);
- $('pg').innerHTML=list.length?list.map(({p,t})=>`<article class="glass pc"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="pn">${esc(p.name)}</div><div class="pnote">${esc(p.note)}</div></div><span class="chip" style="white-space:nowrap">${t.length} ${plural(t.length)}</span></div>
- <div class="pt">${t.length?t.map(x=>`<div class="pti ${x.status==='Готово'?'done':''}" onclick="openEdit('${x.id}')"><span>${esc(x.title)}</span><span class="mp tag">#${esc(x.tag||'Таска')}</span></div>`).join(''):'<div style="font-size:12px;color:var(--mut)">Закріплених тасок поки немає</div>'}</div>
- <div style="margin-top:auto;text-align:right"><button class="soft sm" onclick="openTask('${p.id}')">+ Таска в проєкт</button></div></article>`).join(''):`<div class="glass empty" style="grid-column:1/-1">Проєктів поки немає — додайте через «+ Проєкт».</div>`;
+ if(!D.projects.some(p=>p.id===selProj))selProj=D.projects.length?D.projects[0].id:null;
+ $('pjRow').innerHTML=D.projects.length?D.projects.map(p=>{const n=D.tasks.filter(t=>t.partnerId===p.id).length;return`<button class="pjp ${p.id===selProj?'on':''}" onclick="selectProject('${p.id}')">${esc(p.name)} <span class="chip">${n}</span></button>`}).join(''):'<span class="fl">Проєктів поки немає — додайте через «+ Проєкт»</span>';
+ const p=D.projects.find(x=>x.id===selProj);
+ $('pjLayout').style.display=p?'grid':'none';
+ if(!p)return;
+ const t=D.tasks.filter(x=>x.partnerId===p.id);
+ $('pjTitle').textContent=p.name;
+ $('pjNote').textContent=`${p.note||'Проєкт'} • ${t.length} ${plural(t.length)}`;
+ $('pjList').innerHTML=t.length?t.map(x=>`<div class="sl ${x.status==='Готово'?'done':''}" style="cursor:pointer" onclick="openEdit('${x.id}')"><div class="slt">${esc(x.title)}</div><div class="slm"><span class="mp tag">#${esc(x.tag||'Таска')}</span><span class="mp">${shortDate(x.date)}</span></div></div>`).join(''):'<div class="hint">Закріплених тасок поки немає</div>';
+ $('pjGrid').innerHTML=t.map(x=>`<div class="sq ${x.status==='Готово'?'done':''}" onclick="openEdit('${x.id}')" title="${esc(x.title)}"><b>#${esc(x.tag||'Таска')}</b><div class="sqt">${esc(x.title)}</div><div class="sqf"><span class="mp">${shortDate(x.date)}</span><span class="mp p">${esc(x.status||'')}</span></div></div>`).join('')+`<div class="sq addsq" onclick="openTask('${p.id}')" title="Додати таску в проєкт">+</div>`;
 }
 
 function renderAll(){$('c-tasks').textContent=D.tasks.length;$('c-projects').textContent=D.projects.length;renderTasks();renderProjects()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')['mTask','mProject'].forEach(closeM)});
 window.addEventListener('load',renderAll);
 </script>
-</body>
-</html>
+
+
+</body></html>
